@@ -74,6 +74,18 @@ const routes = [
         name: 'recipesDetails',
         component: () => import('@/views/recipes/RecipesDetailsView.vue'),
         meta: { requiresAuth: true, roles: ['USER', 'ADMIN'] },
+      },
+      {
+        path: '/softwares',
+        name: 'Software',
+        component: () => import('@/views/softwares/SoftwaresView.vue'),
+        meta: { requiresAuth: true, roles: ['USER', 'ADMIN']}
+      },
+      {
+        path: '/softwares/:id',
+        name: 'softwaresDetails',
+        component: () => import('@/views/softwares/SoftwaresDetailView.vue'),
+        meta: { requiresAuth: true, roles: ['USER', 'ADMIN']}
       }
     ],
   },
@@ -117,6 +129,16 @@ const routes = [
         path: '/admin/recipes/mealTypes',
         component: () => import('@/views/admin/recipes/AdminRecipeMealTypeView.vue'),
         meta: { requiresAuth: true, roles: ['ADMIN'] }
+      },
+      {
+        path: '/admin/softwares/genres',
+        component: () => import('@/views/admin/softwares/AdminSoftwareGenreView.vue'),
+        meta: { requiresAuth: true, roles: ['ADMIN']}
+      },
+      {
+        path: '/admin/softwares/platforms',
+        component: () => import('@/views/admin/softwares/AdminSoftwarePlatformView.vue'),
+        meta: { requiresAuth: true, roles: ['ADMIN']}
       }
     ],
   },

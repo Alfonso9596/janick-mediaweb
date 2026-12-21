@@ -13,7 +13,8 @@ const ADMIN_ENDPOINTS = {
   allSeries: '/admin/series',
   allGames: '/admin/games',
   allMusic: '/admin/music',
-  allRecipes: '/admin/recipes'
+  allRecipes: '/admin/recipes',
+  allSoftwares: '/admin/softwares'
 }
 
 const getPageableUsers = async (params?: Record<string, string | string[]>) => {
@@ -136,4 +137,14 @@ const getAllRecipes = async () => {
   }
 }
 
-export { getPageableUsers, createUser, deleteUser, editUser, getAllRoles, getAllMovies, getAllSeries, getAllGames, getAllMusic, getAllRecipes }
+const getAllSoftwares = async () => {
+  try {
+    const response = await http.get(ADMIN_ENDPOINTS.allSoftwares)
+    return response?.data
+  } catch (e) {
+    console.error(e)
+    return false
+  }
+}
+
+export { getPageableUsers, createUser, deleteUser, editUser, getAllRoles, getAllMovies, getAllSeries, getAllGames, getAllMusic, getAllRecipes, getAllSoftwares }

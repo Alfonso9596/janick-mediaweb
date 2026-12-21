@@ -97,6 +97,11 @@ const fileType = computed(() => [
     icon: 'pi pi-image'
   },
   {
+    key: 'EXE',
+    label: 'Ausführbare Datei',
+    icon: 'pi pi-cog'
+  },
+  {
     key: 'UNKNOWN',
     label: 'Unbekannt',
     icon: 'pi pi-question'

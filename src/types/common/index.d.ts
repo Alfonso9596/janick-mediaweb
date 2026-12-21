@@ -1,4 +1,4 @@
-type MediaType = 'MOVIE' | 'SERIES' | 'GAME' | 'MUSIC' | 'RECIPE'
+type MediaType = 'MOVIE' | 'SERIES' | 'GAME' | 'MUSIC' | 'RECIPE' | 'SOFTWARE'
 
 type User = {
   id: number
@@ -27,7 +27,7 @@ type FileItem = {
   key?: string
   name: string
   size: number | string
-  fileType: 'FOLDER' | 'VIDEO' | 'ZIP' | 'TEXT' | string
+  fileType: 'FOLDER' | 'VIDEO' | 'ZIP' | 'TEXT' | 'AUDIO ' | 'PDF' | 'IMAGE' | 'EXE' | 'UNKNOWN' | string
   url?: string
   children?: FileItem[]
 }
@@ -100,6 +100,19 @@ type Recipe = {
   user?: User
 }
 
+type Software = {
+  id: number
+  name: string
+  year: number
+  posterFilepath?: string
+  description?: string
+  genres?: string[]
+  platforms?: string[]
+  ratingAmount: number
+  ratingValue: number
+  user?: User
+}
+
 type MovieInput = {
   name: string
   year: number
@@ -142,6 +155,13 @@ type RecipeInput = {
   lactosefree: boolean
 }
 
+type SoftwareInput = {
+  name: string
+  year: number
+  description?: string
+  genres?: string[]
+}
+
 type Genre = {
   id: number
   name: string
@@ -169,4 +189,4 @@ type MealTypeInput = {
   name: string
 }
 
-export { MediaType, User, UserInput, Role, RoleInput, FileItem, Movie, Series, Game, Music, Recipe, MovieInput, SeriesInput, GameInput, MusicInput, RecipeInput, Genre, Platform, MealType, GenreInput, PlatformInput, MealTypeInput }
+export { MediaType, User, UserInput, Role, RoleInput, FileItem, Movie, Series, Game, Music, Recipe, Software, MovieInput, SeriesInput, GameInput, MusicInput, RecipeInput, SoftwareInput, Genre, Platform, MealType, GenreInput, PlatformInput, MealTypeInput }

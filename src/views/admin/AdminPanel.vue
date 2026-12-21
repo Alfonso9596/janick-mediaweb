@@ -4,6 +4,7 @@ import SeriesWidget from '@/layout/admin/panel/SeriesWidget.vue'
 import GameWidget from '@/layout/admin/panel/GameWidget.vue'
 import MusicWidget from '@/layout/admin/panel/MusicWidget.vue'
 import RecipeWidget from '@/layout/admin/panel/RecipeWidget.vue'
+import SoftwareWidget from '@/layout/admin/panel/SoftwareWidget.vue'
 </script>
 
 <template>
@@ -18,6 +19,7 @@ import RecipeWidget from '@/layout/admin/panel/RecipeWidget.vue'
     </div>
     <div class="col-span-12 lg:col-span-6 xl:col-span-3">
       <RecipeWidget />
+      <SoftwareWidget />
     </div>
   </div>
 </template>

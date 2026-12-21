@@ -403,6 +403,7 @@ const clearCreateDialogForm = () => {
   createFormValues.description = defaultFormValues.description
   createFormValues.year = defaultFormValues.year
   createFormValues.genres = defaultFormValues.genres
+  createFormValues.platforms = defaultFormValues.platforms
   createFormValues.posterFile = null
 }
 

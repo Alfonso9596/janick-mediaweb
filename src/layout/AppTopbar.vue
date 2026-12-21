@@ -68,6 +68,11 @@ const userMenuItems = ref([
         label: 'Rezepte',
         vicon: 'fa-utensils',
         command: () => router.push('/admin/recipes/mealTypes')
+      },
+      {
+        label: 'Software',
+        vicon: 'fa-laptop-code',
+        command: () => router.push('/admin/softwares/genres')
       }
     ],
   },

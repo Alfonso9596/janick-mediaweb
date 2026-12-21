@@ -43,6 +43,14 @@ const model = ref([
       { label: 'Mahlzeitarten verwalten', vicon: 'fa-list', to: '/admin/recipes/mealTypes', key: '5-0' }
     ],
     key: '5'
+  },
+  {
+    label: 'Software',
+    items: [
+      { label: 'Genres verwalten', vicon: 'fa-list', to: '/admin/softwares/genres', key: '6-0'},
+      { label: 'Plattformen verwalten', vicon: 'fa-buffer', to: '/admin/softwares/platforms', key: '6-1'}
+    ],
+    key: '6'
   }
 ])
 </script>

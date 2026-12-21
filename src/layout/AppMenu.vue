@@ -49,6 +49,13 @@ const model = ref([
       { label: 'Alle Rezepte', vicon: 'fa-utensils', to: '/recipes', key: '4-0'},
     ],
     key: '4'
+  },
+  {
+    label: 'Software',
+    items: [
+      { label: 'Alle Software', vicon: 'fa-laptop-code', to: '/softwares', key: '5-0'}
+    ],
+    key: '5'
   }
 ])
 </script>

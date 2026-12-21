@@ -6,18 +6,23 @@ const GENRES_ENDPOINTS = {
   pageableMovieGenres: '/genres/movies',
   pageableGameGenres: '/genres/games',
   pageableMusicGenres: '/genres/music',
+  pageableSoftwareGenres: '/genres/softwares',
   allMovieGenres: '/genres/movies/list',
   allGameGenres: '/genres/games/list',
   allMusicGenres: '/genres/music/list',
+  allSoftwareGenres: '/genres/softwares/list',
   createMovieGenre: '/genres/movies',
   createGameGenre: '/genres/games',
   createMusicGenre: '/genres/music',
+  createSoftwareGenre: '/genres/softwares',
   editMovieGenre: '/genres/movies/:id',
   editGameGenre: '/genres/games/:id',
   editMusicGenre: '/genres/music/:id',
+  editSoftwareGenre: '/genres/softwares/:id',
   deleteMovieGenre: '/genres/movies/:id',
   deleteGameGenre: '/genres/games/:id',
-  deleteMusicGenre: '/genres/music/:id'
+  deleteMusicGenre: '/genres/music/:id',
+  deleteSoftwareGenre: '/genres/softwares/:id'
 }
 
 const getPageableMovieGenres = async (params?: Record<string, string | string[]>) => {
@@ -74,6 +79,24 @@ const getPageableMusicGenres = async (params?: Record<string, string | string[]>
   }
 }
 
+const getPageableSoftwareGenres = async (params?: Record<string, string | string[]>) => {
+  try {
+    let path = GENRES_ENDPOINTS.pageableSoftwareGenres
+    if (getParamsFromPath(path)?.length) {
+      path = getPathWithParams(path, params as Record<string, string | string[]>)
+    }
+    if (params) {
+      const convertedParams = convertParamsToURL(params)
+      path = `${path}?${convertedParams}`
+    }
+    const response = await http.get(path)
+    return response?.data
+  } catch (e) {
+    console.error(e)
+    return false
+  }
+}
+
 const getAllMovieGenres = async () => {
   try {
     const response = await http.get(GENRES_ENDPOINTS.allMovieGenres)
@@ -104,6 +127,16 @@ const getAllMusicGenres = async () => {
   }
 }
 
+const getAllSoftwareGenres = async () => {
+  try {
+    const response = await http.get(GENRES_ENDPOINTS.allSoftwareGenres)
+    return response?.data
+  } catch (e) {
+    console.error(e)
+    return false
+  }
+}
+
 const createMovieGenre = async (body: GenreInput) => {
   try {
     const response = await http.post(GENRES_ENDPOINTS.createMovieGenre, body)
@@ -127,6 +160,16 @@ const createGameGenre = async (body: GenreInput) => {
 const createMusicGenre = async (body: GenreInput) => {
   try {
     const response = await http.post(GENRES_ENDPOINTS.createMusicGenre, body)
+    return response
+  } catch (e) {
+    console.error(e)
+    return false
+  }
+}
+
+const createSoftwareGenre = async (body: GenreInput) => {
+  try {
+    const response = await http.post(GENRES_ENDPOINTS.createSoftwareGenre, body)
     return response
   } catch (e) {
     console.error(e)
@@ -169,6 +212,22 @@ const editGameGenre = async (id: number, body: GenreInput) => {
 const editMusicGenre = async (id: number, body: GenreInput) => {
   try {
     let path = GENRES_ENDPOINTS.editMusicGenre
+    if (getParamsFromPath(path)?.length) {
+      path = getPathWithParams(path, {
+        id: String(id)
+      })
+    }
+    const response = await http.put(path, body)
+    return response
+  } catch (e) {
+    console.error(e)
+    return false
+  }
+}
+
+const editSoftwareGenre = async (id: number, body: GenreInput) => {
+  try {
+    let path = GENRES_ENDPOINTS.editSoftwareGenre
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
         id: String(id)
@@ -230,4 +289,20 @@ const deleteMusicGenre = async (id: number) => {
   }
 }
 
-export { getPageableMovieGenres, getPageableGameGenres, getPageableMusicGenres, getAllMovieGenres, getAllGameGenres, getAllMusicGenres, createMovieGenre, createGameGenre, createMusicGenre, editMovieGenre, editGameGenre, editMusicGenre, deleteMovieGenre, deleteGameGenre, deleteMusicGenre }
+const deleteSoftwareGenre = async (id: number) => {
+  try {
+    let path = GENRES_ENDPOINTS.deleteSoftwareGenre
+    if (getParamsFromPath(path)?.length) {
+      path = getPathWithParams(path, {
+        id: String(id)
+      })
+    }
+    const response = await http.delete(path)
+    return response
+  } catch (e) {
+    console.error(e)
+    return false
+  }
+}
+
+export { getPageableMovieGenres, getPageableGameGenres, getPageableMusicGenres, getPageableSoftwareGenres, getAllMovieGenres, getAllGameGenres, getAllMusicGenres, getAllSoftwareGenres, createMovieGenre, createGameGenre, createMusicGenre, createSoftwareGenre, editMovieGenre, editGameGenre, editMusicGenre, editSoftwareGenre, deleteMovieGenre, deleteGameGenre, deleteMusicGenre, deleteSoftwareGenre }
