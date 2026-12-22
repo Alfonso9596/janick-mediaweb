@@ -247,8 +247,8 @@ const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
   cm.value?.show(event.originalEvent)
 }
 
-const onRowClick = (event: DataTableRowClickEvent) => {
-  goToRecipePage(event.data.id)
+const onRowClick = async (event: DataTableRowClickEvent) => {
+  await goToRecipePage(event.data.id)
 }
 
 const fetchRecipes = async () => {
@@ -283,8 +283,8 @@ const capDescription = (value: string) => {
   return value ? value.substring(0, 100) + '...' : ''
 }
 
-const goToRecipePage = (id: number) => {
-  router.push('/recipes/' + id)
+const goToRecipePage = async (id: number) => {
+  await router.push('/recipes/' + id)
 }
 
 const resolver = ref(

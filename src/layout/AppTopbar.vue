@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeMount, reactive, ref } from 'vue'
+import { onBeforeMount, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { useConfiguratorStore } from '@/stores/configurator.store'
 import { useAuthStore } from '@/stores/auth.store'
 import { useLayout } from '@/layout/composables/layout'
@@ -8,14 +8,18 @@ import { Dialog, Message, useToast, Popover, InputPassword, InputIcon } from 'pr
 import AppConfigurator from './AppConfigurator.vue'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
 import { z } from 'zod'
-import { Eye, EyeSlash } from '@primeicons/vue'
+import { Eye, EyeSlash, StarFill } from '@primeicons/vue'
+import { getSearchAll } from '@/api/networks/search.network.ts'
+import type { SearchResponse } from '@/types/common/index.js'
 
+const apiUrl = import.meta.env.VITE_API_URL
 const configuratorStore = useConfiguratorStore()
 const authStore = useAuthStore()
 const router = useRouter()
 const toast = useToast()
 const { toggleMenu, executeDarkModeToggle, isDarkTheme, isPageLoading } = useLayout()
 const userDialog = ref<InstanceType<typeof Popover> | null>(null)
+const searchBar = ref<HTMLElement | null>(null)
 const loginDialog = ref(false)
 const isUserLoggedIn = ref(false)
 const changePasswordDialog = ref(false)
@@ -29,6 +33,29 @@ const props = defineProps({
     default: false,
   },
 })
+
+const state = reactive<{
+  searchValue: string
+  searchLoading: boolean
+  searchResults: SearchResponse | null
+  filteredSearchResults: {
+    label: string
+    items: { label: string; id: number; logo: string; path: string, rating: number }[]
+    icon: string
+  }[]
+}>({
+  searchValue: '',
+  searchLoading: false,
+  searchResults: null,
+  filteredSearchResults: []
+})
+
+watch(
+  () => state.searchResults,
+  () => {
+    filterSearchResults()
+  }
+)
 
 const toggleUserDialog = (event: PointerEvent) => {
   userDialog.value?.toggle(event)
@@ -91,6 +118,39 @@ const userMenuItems = ref([
       },
     ],
   },
+])
+
+const searchResultGroups = ref([
+  {
+    label: 'Filme',
+    icon: 'fa-film',
+    path: '/movies/'
+  },
+  {
+    label: 'Serien',
+    icon: 'fa-tv',
+    path: '/series/'
+  },
+  {
+    label: 'Spiele',
+    icon: 'fa-gamepad',
+    path: '/games/'
+  },
+  {
+    label: 'Musik',
+    icon: 'fa-music',
+    path: '/music/'
+  },
+  {
+    label: 'Rezepte',
+    icon: 'fa-utensils',
+    path: '/recipes/'
+  },
+  {
+    label: 'Software',
+    icon: 'fa-laptop-code',
+    path: '/software/'
+  }
 ])
 
 const defaultLoginFormValues = reactive<{
@@ -198,10 +258,10 @@ const clearChangePasswordForm = () => {
 }
 
 const onLogout = async () => {
+  await router.push('/')
   userDialog.value?.hide()
   await authStore.logout()
   isUserLoggedIn.value = false
-  router.push('/')
   toast.add({
     severity: 'success',
     summary: 'Erfolgreich ausgeloggt',
@@ -233,9 +293,72 @@ const onRegisterFormSubmit = async () => {
   }
 }
 
+const executeSearch = async (event: { query: string }) => {
+  if (event.query.length < 2) {
+    state.searchResults = null
+    state.filteredSearchResults = []
+    return
+  }
+  state.searchLoading = true
+
+  const params = {
+    pageSize: '5',
+    page: '0',
+    q: event.query.toLowerCase(),
+  }
+
+  state.searchResults = await getSearchAll(params)
+  console.log(state.searchResults)
+  state.searchLoading = false
+}
+
+const filterSearchResults = () => {
+  if (state.searchResults) {
+    const filteredResults = Object.values(state.searchResults).map((result) => {
+      if (!result.content || result.content.length === 0) {
+        return null
+      }
+      const group = searchResultGroups.value.find((group) => group.label === result.label)
+      return {
+        label: result.label + ` (${result.totalElements})`,
+        icon: group?.icon ?? '',
+        items: result.content.map((item) => {
+          return {
+            label: item.name,
+            id: item.id,
+            logo: item.posterFilepath ?? '',
+            path: group?.path ?? '',
+            rating: item.ratingValue ?? 0
+          }
+        }),
+      }
+    }).filter((v): v is NonNullable<typeof v> => !!v)
+    state.filteredSearchResults = filteredResults
+  } else {
+    state.filteredSearchResults = []
+  }
+}
+
 onBeforeMount(async () => {
   isUserLoggedIn.value = await authStore.isAuthenticatedAsync()
 })
+
+onMounted(() => window.addEventListener('keydown', focusSearch))
+onUnmounted(() => window.removeEventListener('keydown', focusSearch))
+
+const focusSearch = (event: KeyboardEvent) => {
+  if (event.ctrlKey && event.code === 'Space') {
+    event.preventDefault()
+    searchBar.value?.querySelector<HTMLInputElement>('input')?.focus()
+  }
+}
+
+async function onSearchResultClick(path: string, id: number) {
+  await router.push(`${path}${id}`)
+  state.searchValue = ''
+  state.filteredSearchResults = []
+  state.searchResults = null
+}
 
 function onDarkThemeChange() {
   executeDarkModeToggle()
@@ -281,6 +404,55 @@ function onDarkThemeChange() {
 
         <span>Janick's MediaDB{{ props.isAdminPanel ? ' Admin Panel' : ''}}</span>
       </router-link>
+    </div>
+
+    <div ref="searchBar" class="layout-search-bar">
+      <AutoComplete
+        v-if="isUserLoggedIn"
+        v-model="state.searchValue"
+        @complete="executeSearch"
+        :suggestions="state.filteredSearchResults"
+        @option-select="(event) => onSearchResultClick(event.value.path, event.value.id)"
+        optionLabel="label"
+        optionGroupLabel="label"
+        optionGroupChildren="items"
+        placeholder="Ctrl + Space: Suche in der gesamten Datenbank..."
+        inputClass="w-full md:w-56"
+        scrollHeight="18rem"
+        showClear
+        :pt="{ optionGroup: 'border-b border-surface' }"
+      >
+        <template #optiongroup="slotProps">
+          <div class="flex items-center gap-2">
+            <v-icon v-if="slotProps.option.icon" :name="slotProps.option.icon" />
+            <span>{{ slotProps.option.label }}</span>
+          </div>
+        </template>
+        <template #option="slotProps">
+          <div class="flex w-full cursor-pointer items-center gap-2">
+            <div class="search-result-thumbnail">
+              <img
+                v-if="slotProps.option.logo"
+                :src="`${apiUrl}/api/file?filename=${slotProps.option.logo}`"
+                alt="Logo"
+                class="w-10 h-10 rounded-md object-cover"
+              />
+            </div>
+            <span class="min-w-0 flex-1 truncate">{{ slotProps.option.label }}</span>
+            <span class="flex items-center ml-auto">
+              <StarFill color="yellow" />
+              <p class="ml-1">{{ slotProps.option.rating }}</p>
+            </span>
+          </div>
+        </template>
+        <template #empty>
+          <div class="flex items-center gap-2">
+            <span v-if="state.searchValue.length < 2">Mindestens 2 Zeichen eingeben</span>
+            <span v-else-if="state.searchLoading">Suche läuft...</span>
+            <span v-else>Keine Ergebnisse gefunden</span>
+          </div>
+        </template>
+      </AutoComplete>
     </div>
 
     <div class="layout-topbar-actions">

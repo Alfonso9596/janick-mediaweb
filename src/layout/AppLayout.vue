@@ -67,7 +67,7 @@ function isOutsideClicked(event: Event) {
     <AppSidebar />
     <div class="layout-main-container">
       <div class="layout-main">
-        <router-view></router-view>
+        <router-view :key="$route.fullPath" />
       </div>
     </div>
     <div class="layout-mask animate-fadein"></div>

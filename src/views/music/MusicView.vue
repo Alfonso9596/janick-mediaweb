@@ -229,8 +229,8 @@ const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
   cm.value?.show(event.originalEvent)
 }
 
-const onRowClick = (event: DataTableRowClickEvent) => {
-  goToMusicPage(event.data.id)
+const onRowClick = async (event: DataTableRowClickEvent) => {
+  await goToMusicPage(event.data.id)
 }
 
 const fetchMusic = async () => {
@@ -243,7 +243,6 @@ const fetchMusic = async () => {
     sortDir: state.sortDir,
     ...currentRoute.query,
     name: state.searchName ? state.searchName : '',
-    artist: state.searchName ? state.searchName : '',
     genre: state.searchGenre ? state.searchGenre : ''
   }
 
@@ -266,8 +265,8 @@ const capDescription = (value: string) => {
   return value ? value.substring(0, 100) + '...' : ''
 }
 
-const goToMusicPage = (id: number) => {
-  router.push('/music/' + id)
+const goToMusicPage = async (id: number) => {
+  await router.push('/music/' + id)
 }
 
 const resolver = ref(

@@ -228,8 +228,8 @@ const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
   cm.value?.show(event.originalEvent)
 }
 
-const onRowClick = (event: DataTableRowClickEvent) => {
-  goToMoviePage(event.data.id)
+const onRowClick = async (event: DataTableRowClickEvent) => {
+  await goToMoviePage(event.data.id)
 }
 
 const fetchMovies = async () => {
@@ -264,8 +264,8 @@ const capDescription = (value: string) => {
   return value ? value.substring(0, 100) + '...' : ''
 }
 
-const goToMoviePage = (id: number) => {
-  router.push('/movies/' + id)
+const goToMoviePage = async (id: number) => {
+  await router.push('/movies/' + id)
 }
 
 const resolver = ref(

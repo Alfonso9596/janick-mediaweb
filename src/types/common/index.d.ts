@@ -162,6 +162,75 @@ type SoftwareInput = {
   genres?: string[]
 }
 
+type MovieResponse = {
+  page: number
+  pageSize: number
+  totalElements: number
+  totalPages: number
+  last: boolean
+  label: string
+  content: Movie[]
+}
+
+type SeriesResponse = {
+  page: number
+  pageSize: number
+  totalElements: number
+  totalPages: number
+  last: boolean
+  label: string
+  content: Series[]
+}
+
+type GameResponse = {
+  page: number
+  pageSize: number
+  totalElements: number
+  totalPages: number
+  last: boolean
+  label: string
+  content: Game[]
+}
+
+type MusicResponse = {
+  page: number
+  pageSize: number
+  totalElements: number
+  totalPages: number
+  last: boolean
+  label: string
+  content: Music[]
+}
+
+type RecipeResponse = {
+  page: number
+  pageSize: number
+  totalElements: number
+  totalPages: number
+  last: boolean
+  label: string
+  content: Recipe[]
+}
+
+type SoftwareResponse = {
+  page: number
+  pageSize: number
+  totalElements: number
+  totalPages: number
+  last: boolean
+  label: string
+  content: Software[]
+}
+
+type SearchResponse = {
+  movieResponse: MovieResponse
+  seriesResponse: SeriesResponse
+  gameResponse: GameResponse
+  musicResponse: MusicResponse
+  recipeResponse: RecipeResponse
+  softwareResponse: SoftwareResponse
+}
+
 type Genre = {
   id: number
   name: string
@@ -189,4 +258,4 @@ type MealTypeInput = {
   name: string
 }
 
-export { MediaType, User, UserInput, Role, RoleInput, FileItem, Movie, Series, Game, Music, Recipe, Software, MovieInput, SeriesInput, GameInput, MusicInput, RecipeInput, SoftwareInput, Genre, Platform, MealType, GenreInput, PlatformInput, MealTypeInput }
+export { MediaType, User, UserInput, Role, RoleInput, FileItem, Movie, Series, Game, Music, Recipe, Software, MovieInput, SeriesInput, GameInput, MusicInput, RecipeInput, SoftwareInput, MovieResponse, SeriesResponse, GameResponse, MusicResponse, RecipeResponse, SoftwareResponse, SearchResponse, Genre, Platform, MealType, GenreInput, PlatformInput, MealTypeInput }

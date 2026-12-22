@@ -35,14 +35,14 @@ function httpInterceptor() {
     function (response) {
       return response
     },
-    function (error) {
+    async function (error) {
       const { status } = error.response || {}
       if (status === 401 || status === 403) {
-        router.push('/unauthorized')
+        await router.push('/unauthorized')
       } else if (status === 404) {
-        router.push('/notFound')
+        await router.push('/notFound')
       }
-      return Promise.reject(error)
+      throw error;
     },
   )
 }

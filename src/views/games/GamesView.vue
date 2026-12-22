@@ -238,8 +238,8 @@ const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
   cm.value?.show(event.originalEvent)
 }
 
-const onRowClick = (event: DataTableRowClickEvent) => {
-  goToGamePage(event.data.id)
+const onRowClick = async (event: DataTableRowClickEvent) => {
+  await goToGamePage(event.data.id)
 }
 
 const fetchGames = async () => {
@@ -282,8 +282,8 @@ const capDescription = (value: string) => {
   return value ? value.substring(0, 100) + '...' : ''
 }
 
-const goToGamePage = (id: number) => {
-  router.push('/games/' + id)
+const goToGamePage = async (id: number) => {
+  await router.push('/games/' + id)
 }
 
 const resolver = ref(

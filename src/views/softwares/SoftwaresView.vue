@@ -238,8 +238,8 @@ const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
   cm.value?.show(event.originalEvent)
 }
 
-const onRowClick = (event: DataTableRowClickEvent) => {
-  goToSoftwarePage(event.data.id)
+const onRowClick = async (event: DataTableRowClickEvent) => {
+  await goToSoftwarePage(event.data.id)
 }
 
 const fetchSoftwares = async () => {
@@ -282,8 +282,8 @@ const capDescription = (value: string) => {
   return value ? value.substring(0, 100) + '...' : ''
 }
 
-const goToSoftwarePage = (id: number) => {
-  router.push('/softwares/' + id)
+const goToSoftwarePage = async (id: number) => {
+  await router.push('/softwares/' + id)
 }
 
 const resolver = ref(
