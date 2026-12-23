@@ -113,6 +113,21 @@ type Software = {
   user?: User
 }
 
+type Comment = {
+  id: number
+  content: string
+  mediaId: number
+  mediaType: MediaType
+  parentComment: Comment | null
+  replies: Comment[]
+  replyAmount: number
+  likes: number
+  likedByUser: boolean
+  createdAt: string
+  lastUpdated: string
+  user: User
+}
+
 type MovieInput = {
   name: string
   year: number
@@ -160,6 +175,13 @@ type SoftwareInput = {
   year: number
   description?: string
   genres?: string[]
+}
+
+type CommentInput = {
+  content: string
+  mediaId: string
+  mediaType: MediaType
+  parentCommentId?: string | null
 }
 
 type MovieResponse = {
@@ -231,6 +253,16 @@ type SearchResponse = {
   softwareResponse: SoftwareResponse
 }
 
+type CommentResponse = {
+  page: number
+  pageSize: number
+  totalElements: number
+  totalPages: number
+  last: boolean
+  label: string
+  content: Comment[]
+}
+
 type Genre = {
   id: number
   name: string
@@ -258,4 +290,4 @@ type MealTypeInput = {
   name: string
 }
 
-export { MediaType, User, UserInput, Role, RoleInput, FileItem, Movie, Series, Game, Music, Recipe, Software, MovieInput, SeriesInput, GameInput, MusicInput, RecipeInput, SoftwareInput, MovieResponse, SeriesResponse, GameResponse, MusicResponse, RecipeResponse, SoftwareResponse, SearchResponse, Genre, Platform, MealType, GenreInput, PlatformInput, MealTypeInput }
+export { MediaType, User, UserInput, Role, RoleInput, FileItem, Movie, Series, Game, Music, Recipe, Software, Comment, MovieInput, SeriesInput, GameInput, MusicInput, RecipeInput, SoftwareInput, CommentInput, MovieResponse, SeriesResponse, GameResponse, MusicResponse, RecipeResponse, SoftwareResponse, SearchResponse, CommentResponse, Genre, Platform, MealType, GenreInput, PlatformInput, MealTypeInput }

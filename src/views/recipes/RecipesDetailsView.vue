@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { getRecipeById, getRecipeFiles, addRating } from '@/api/networks/recipes.network'
-import { onBeforeMount, reactive } from 'vue'
+import { onBeforeMount, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import RatingOverview from '@/components/RatingOverview.vue'
 import TreeStructure from '@/components/TreeStructure.vue'
 import { Chip, useToast } from 'primevue'
 import { ArrowLeft } from '@primeicons/vue'
-import type { FileItem, Recipe } from '@/types/common'
+import type { FileItem, MediaType, Recipe } from '@/types/common'
 import router from '@/router'
+import CommentSection from '@/components/comments/CommentSection.vue'
 
 const apiUrl = import.meta.env.VITE_API_URL
 const currentRoute = useRoute()
@@ -35,6 +36,8 @@ const state = reactive<{
   loading: false
 })
 
+const mediaType = ref<MediaType>('RECIPE')
+
 const fetchRecipeById = async () => {
   state.loading = true
   const response = await getRecipeById(String(currentRoute.params.id)) || {}
@@ -59,8 +62,7 @@ const setRating = async (rating: number) => {
       life: 3000
     })
     fetchRecipeById()
-  } catch (error) {
-    console.error(error)
+  } catch {
     toast.add({
       severity: 'error',
       summary: 'Bewertung konnte nicht hinzugefügt werden. Bitte versuche es später erneut.',
@@ -124,7 +126,11 @@ onBeforeMount(() => {
         :files="state.files"
         :loading="state.loading"
         :mediaId="state.recipe.id"
-        mediaType="RECIPE"
+        :mediaType="mediaType"
+      />
+      <CommentSection
+        :mediaId="state.recipe.id"
+        :mediaType="mediaType"
       />
     </div>
   </div>

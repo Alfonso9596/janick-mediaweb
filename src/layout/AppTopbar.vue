@@ -308,7 +308,6 @@ const executeSearch = async (event: { query: string }) => {
   }
 
   state.searchResults = await getSearchAll(params)
-  console.log(state.searchResults)
   state.searchLoading = false
 }
 

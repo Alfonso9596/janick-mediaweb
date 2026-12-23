@@ -36,7 +36,7 @@ const routes = [
       {
         path: '/series/:id',
         name: 'seriesDetails',
-        component: () => import('@/views/series/SeriesDetailView.vue'),
+        component: () => import('@/views/series/SeriesDetailsView.vue'),
         meta: { requiresAuth: true, roles: ['USER', 'ADMIN'] },
       },
       {
@@ -84,7 +84,7 @@ const routes = [
       {
         path: '/softwares/:id',
         name: 'softwaresDetails',
-        component: () => import('@/views/softwares/SoftwaresDetailView.vue'),
+        component: () => import('@/views/softwares/SoftwaresDetailsView.vue'),
         meta: { requiresAuth: true, roles: ['USER', 'ADMIN']}
       }
     ],

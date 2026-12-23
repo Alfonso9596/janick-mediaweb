@@ -301,7 +301,6 @@ const onCreateFormSubmit = async (e: { valid: boolean }) => {
       )
 
       if (!posterResponse) {
-        console.error('Failed image upload')
         toast.add({
           severity: 'error',
           summary: 'Ein Poster für "' + createFormValues.name + '" konnte nicht hochgeladen werden.',

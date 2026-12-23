@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { getSeriesById, getSeriesFiles, addRating } from '@/api/networks/series.network'
-import { onBeforeMount, reactive } from 'vue'
+import { onBeforeMount, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import RatingOverview from '@/components/RatingOverview.vue'
 import TreeStructure from '@/components/TreeStructure.vue'
 import { Chip, useToast } from 'primevue'
 import { ArrowLeft } from '@primeicons/vue'
-import type { FileItem, Series } from '@/types/common'
+import type { FileItem, MediaType, Series } from '@/types/common'
 import router from '@/router'
+import CommentSection from '@/components/comments/CommentSection.vue'
 
 const apiUrl = import.meta.env.VITE_API_URL
 const currentRoute = useRoute()
@@ -34,6 +35,8 @@ const state = reactive<{
   loading: false,
 })
 
+const mediaType = ref<MediaType>('SERIES')
+
 const fetchSeriesById = async () => {
   state.loading = true
   const response = (await getSeriesById(String(currentRoute.params.id))) || {}
@@ -58,8 +61,7 @@ const setRating = async (rating: number) => {
       life: 3000,
     })
     fetchSeriesById()
-  } catch (error) {
-    console.error(error)
+  } catch {
     toast.add({
       severity: 'error',
       summary: 'Bewertung konnte nicht hinzugefügt werden. Bitte versuche es später erneut.',
@@ -117,7 +119,11 @@ onBeforeMount(() => {
         :files="state.files"
         :loading="state.loading"
         :mediaId="state.series.id"
-        mediaType="SERIES"
+        :mediaType="mediaType"
+      />
+      <CommentSection
+        :mediaId="state.series.id"
+        :mediaType="mediaType"
       />
     </div>
   </div>

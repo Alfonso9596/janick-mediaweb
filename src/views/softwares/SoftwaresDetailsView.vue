@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { getSoftwareById, getSoftwareFiles, addRating } from '@/api/networks/softwares.network'
-import { onBeforeMount, reactive } from 'vue'
+import { onBeforeMount, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import RatingOverview from '@/components/RatingOverview.vue'
 import TreeStructure from '@/components/TreeStructure.vue'
 import { Chip, useToast } from 'primevue'
 import { ArrowLeft } from '@primeicons/vue'
-import type { FileItem, Software } from '@/types/common'
+import type { FileItem, MediaType, Software } from '@/types/common'
 import router from '@/router'
+import CommentSection from '@/components/comments/CommentSection.vue'
 
 const apiUrl = import.meta.env.VITE_API_URL
 const currentRoute = useRoute()
@@ -31,6 +32,8 @@ const state = reactive<{
   files: [],
   loading: false
 })
+
+const mediaType = ref<MediaType>('SOFTWARE')
 
 const fetchSoftwareById = async () => {
   state.loading = true
@@ -56,8 +59,7 @@ const setRating = async (rating: number) => {
       life: 3000
     })
     fetchSoftwareById()
-  } catch (error) {
-    console.error(error)
+  } catch {
     toast.add({
       severity: 'error',
       summary: 'Bewertung konnte nicht hinzugefügt werden. Bitte versuche es später erneut.',
@@ -119,7 +121,11 @@ onBeforeMount(() => {
         :files="state.files"
         :loading="state.loading"
         :mediaId="state.software.id"
-        mediaType="SOFTWARE"
+        :mediaType="mediaType"
+      />
+      <CommentSection
+        :mediaId="state.software.id"
+        :mediaType="mediaType"
       />
     </div>
   </div>
