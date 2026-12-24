@@ -291,6 +291,26 @@ type MealTypeInput = {
   name: string
 }
 
+type DashboardItem = {
+  id: number
+  name: string
+  posterFilepath?: string
+  ratingValue?: number
+  category: string
+  path: string
+  icon: string
+  createdAt: string
+  user: User
+}
+
+type Category = {
+  label: string
+  path: string
+  icon: string
+  count: number
+  color: string
+}
+
 export {
   MediaType,
   User,
@@ -326,4 +346,6 @@ export {
   GenreInput,
   PlatformInput,
   MealTypeInput,
+  DashboardItem,
+  Category
 }

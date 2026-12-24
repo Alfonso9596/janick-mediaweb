@@ -9,6 +9,7 @@ import type { Comment, MediaType } from '@/types/common'
 import { Avatar, useToast } from 'primevue'
 import { reactive, ref, watch, type PropType } from 'vue'
 import CommentForm from './CommentForm.vue'
+import { formatDate } from '@/helpers/format.helper.ts'
 
 const toast = useToast()
 
@@ -82,13 +83,6 @@ watch(
     likeCount.value = value
   },
 )
-
-function formatDate(dateString: string): string {
-  return Intl.DateTimeFormat(undefined, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(new Date(dateString))
-}
 
 async function toggleReplies() {
   if (expandedReplies.value) {

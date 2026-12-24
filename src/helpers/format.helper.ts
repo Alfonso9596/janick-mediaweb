@@ -21,3 +21,10 @@ export function formatSpeed(speedInBytes: number) {
     return (speedInBytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB/s'
   }
 }
+
+export function formatDate(dateString: string): string {
+  return Intl.DateTimeFormat(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(dateString))
+}
