@@ -5,11 +5,13 @@ export enum SOFTWARES_KEYS {
   SOFTWARES_PAGE = 'SOFTWARES_PAGE',
   SOFTWARES_PAGE_SIZE = 'SOFTWARES_PAGE_SIZE',
   SOFTWARES_SORT_BY = 'SOFTWARES_SORT_BY',
-  SOFTWARES_SORT_DIR = 'SOFTWARES_SORT_DIR'
+  SOFTWARES_SORT_DIR = 'SOFTWARES_SORT_DIR',
 }
 
 export const useSoftwareStore = defineStore('softwares', () => {
-  const softwaresPage: Ref<number> = ref(Number(localStorage.getItem(SOFTWARES_KEYS.SOFTWARES_PAGE) ?? '0'))
+  const softwaresPage: Ref<number> = ref(
+    Number(localStorage.getItem(SOFTWARES_KEYS.SOFTWARES_PAGE) ?? '0'),
+  )
 
   function setSoftwaresPage(page: number): void {
     localStorage.setItem(SOFTWARES_KEYS.SOFTWARES_PAGE, String(page))
@@ -17,7 +19,7 @@ export const useSoftwareStore = defineStore('softwares', () => {
   }
 
   const softwaresPageSize: Ref<number> = ref(
-    Number(localStorage.getItem(SOFTWARES_KEYS.SOFTWARES_PAGE_SIZE) ?? '10')
+    Number(localStorage.getItem(SOFTWARES_KEYS.SOFTWARES_PAGE_SIZE) ?? '10'),
   )
 
   function setSoftwaresPageSize(pageSize: number): void {
@@ -26,7 +28,7 @@ export const useSoftwareStore = defineStore('softwares', () => {
   }
 
   const softwaresSortBy: Ref<string> = ref(
-    String(localStorage.getItem(SOFTWARES_KEYS.SOFTWARES_SORT_BY) ?? 'id')
+    String(localStorage.getItem(SOFTWARES_KEYS.SOFTWARES_SORT_BY) ?? 'id'),
   )
 
   function setSoftwaresSortBy(sortBy: string): void {
@@ -35,7 +37,7 @@ export const useSoftwareStore = defineStore('softwares', () => {
   }
 
   const softwaresSortDir: Ref<string> = ref(
-    String(localStorage.getItem(SOFTWARES_KEYS.SOFTWARES_SORT_DIR) ?? 'asc')
+    String(localStorage.getItem(SOFTWARES_KEYS.SOFTWARES_SORT_DIR) ?? 'asc'),
   )
 
   function setSoftwaresSortDir(sortDir: string): void {
@@ -51,6 +53,6 @@ export const useSoftwareStore = defineStore('softwares', () => {
     softwaresSortBy,
     setSoftwaresSortBy,
     softwaresSortDir,
-    setSoftwaresSortDir
+    setSoftwaresSortDir,
   }
 })

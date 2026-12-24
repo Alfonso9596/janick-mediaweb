@@ -1,4 +1,4 @@
-import http from '@/api/http'
+import { http } from '@/api/http'
 import { getParamsFromPath, getPathWithParams, convertParamsToURL } from '@/helpers/url.helper'
 import type { GenreInput } from '@/types/common'
 
@@ -22,7 +22,7 @@ const GENRES_ENDPOINTS = {
   deleteMovieGenre: '/genres/movies/:id',
   deleteGameGenre: '/genres/games/:id',
   deleteMusicGenre: '/genres/music/:id',
-  deleteSoftwareGenre: '/genres/softwares/:id'
+  deleteSoftwareGenre: '/genres/softwares/:id',
 }
 
 const getPageableMovieGenres = async (params?: Record<string, string | string[]>) => {
@@ -198,7 +198,7 @@ const editGameGenre = async (id: number, body: GenreInput) => {
     let path = GENRES_ENDPOINTS.editGameGenre
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.put(path, body)
@@ -214,7 +214,7 @@ const editMusicGenre = async (id: number, body: GenreInput) => {
     let path = GENRES_ENDPOINTS.editMusicGenre
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.put(path, body)
@@ -230,7 +230,7 @@ const editSoftwareGenre = async (id: number, body: GenreInput) => {
     let path = GENRES_ENDPOINTS.editSoftwareGenre
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.put(path, body)
@@ -246,7 +246,7 @@ const deleteMovieGenre = async (id: number) => {
     let path = GENRES_ENDPOINTS.deleteMovieGenre
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -262,7 +262,7 @@ const deleteGameGenre = async (id: number) => {
     let path = GENRES_ENDPOINTS.deleteGameGenre
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -278,7 +278,7 @@ const deleteMusicGenre = async (id: number) => {
     let path = GENRES_ENDPOINTS.deleteMusicGenre
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -294,7 +294,7 @@ const deleteSoftwareGenre = async (id: number) => {
     let path = GENRES_ENDPOINTS.deleteSoftwareGenre
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -305,4 +305,25 @@ const deleteSoftwareGenre = async (id: number) => {
   }
 }
 
-export { getPageableMovieGenres, getPageableGameGenres, getPageableMusicGenres, getPageableSoftwareGenres, getAllMovieGenres, getAllGameGenres, getAllMusicGenres, getAllSoftwareGenres, createMovieGenre, createGameGenre, createMusicGenre, createSoftwareGenre, editMovieGenre, editGameGenre, editMusicGenre, editSoftwareGenre, deleteMovieGenre, deleteGameGenre, deleteMusicGenre, deleteSoftwareGenre }
+export {
+  getPageableMovieGenres,
+  getPageableGameGenres,
+  getPageableMusicGenres,
+  getPageableSoftwareGenres,
+  getAllMovieGenres,
+  getAllGameGenres,
+  getAllMusicGenres,
+  getAllSoftwareGenres,
+  createMovieGenre,
+  createGameGenre,
+  createMusicGenre,
+  createSoftwareGenre,
+  editMovieGenre,
+  editGameGenre,
+  editMusicGenre,
+  editSoftwareGenre,
+  deleteMovieGenre,
+  deleteGameGenre,
+  deleteMusicGenre,
+  deleteSoftwareGenre,
+}

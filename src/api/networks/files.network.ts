@@ -4,10 +4,16 @@ import type { AxiosRequestConfig } from 'axios'
 
 const FILES_ENDPOINTS = {
   uploadPoster: '/files/uploadPoster?mediaType=:mediaType',
-  uploadFile: '/files?mediaType=:mediaType'
+  uploadFile: '/files?mediaType=:mediaType',
 }
 
-const uploadNewPoster = async (file: File, mediaType: string, title: string, artist: string, year: string) => {
+const uploadNewPoster = async (
+  file: File,
+  mediaType: string,
+  title: string,
+  artist: string,
+  year: string,
+) => {
   try {
     let path = FILES_ENDPOINTS.uploadPoster
     if (getParamsFromPath(path)?.length) {
@@ -30,11 +36,16 @@ const uploadNewPoster = async (file: File, mediaType: string, title: string, art
   }
 }
 
-const uploadFile = async (file: File, mediaType: string, mediaId: number, config?: AxiosRequestConfig) => {
+const uploadFile = async (
+  file: File,
+  mediaType: string,
+  mediaId: number,
+  config?: AxiosRequestConfig,
+) => {
   let path = FILES_ENDPOINTS.uploadFile
   if (getParamsFromPath(path)?.length) {
     path = getPathWithParams(path, {
-      mediaType
+      mediaType,
     })
   }
   const formData = new FormData()
@@ -52,4 +63,3 @@ const uploadFile = async (file: File, mediaType: string, mediaId: number, config
 }
 
 export { uploadNewPoster, uploadFile, FILES_ENDPOINTS }
-export default { uploadNewPoster }

@@ -27,7 +27,8 @@ type FileItem = {
   key?: string
   name: string
   size: number | string
-  fileType: 'FOLDER' | 'VIDEO' | 'ZIP' | 'TEXT' | 'AUDIO ' | 'PDF' | 'IMAGE' | 'EXE' | 'UNKNOWN' | string
+  fileType:
+    'FOLDER' | 'VIDEO' | 'ZIP' | 'TEXT' | 'AUDIO ' | 'PDF' | 'IMAGE' | 'EXE' | 'UNKNOWN' | string
   url?: string
   children?: FileItem[]
 }
@@ -290,4 +291,39 @@ type MealTypeInput = {
   name: string
 }
 
-export { MediaType, User, UserInput, Role, RoleInput, FileItem, Movie, Series, Game, Music, Recipe, Software, Comment, MovieInput, SeriesInput, GameInput, MusicInput, RecipeInput, SoftwareInput, CommentInput, MovieResponse, SeriesResponse, GameResponse, MusicResponse, RecipeResponse, SoftwareResponse, SearchResponse, CommentResponse, Genre, Platform, MealType, GenreInput, PlatformInput, MealTypeInput }
+export {
+  MediaType,
+  User,
+  UserInput,
+  Role,
+  RoleInput,
+  FileItem,
+  Movie,
+  Series,
+  Game,
+  Music,
+  Recipe,
+  Software,
+  Comment,
+  MovieInput,
+  SeriesInput,
+  GameInput,
+  MusicInput,
+  RecipeInput,
+  SoftwareInput,
+  CommentInput,
+  MovieResponse,
+  SeriesResponse,
+  GameResponse,
+  MusicResponse,
+  RecipeResponse,
+  SoftwareResponse,
+  SearchResponse,
+  CommentResponse,
+  Genre,
+  Platform,
+  MealType,
+  GenreInput,
+  PlatformInput,
+  MealTypeInput,
+}

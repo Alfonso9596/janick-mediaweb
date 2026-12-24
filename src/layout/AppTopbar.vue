@@ -40,21 +40,21 @@ const state = reactive<{
   searchResults: SearchResponse | null
   filteredSearchResults: {
     label: string
-    items: { label: string; id: number; logo: string; path: string, rating: number }[]
+    items: { label: string; id: number; logo: string; path: string; rating: number }[]
     icon: string
   }[]
 }>({
   searchValue: '',
   searchLoading: false,
   searchResults: null,
-  filteredSearchResults: []
+  filteredSearchResults: [],
 })
 
 watch(
   () => state.searchResults,
   () => {
     filterSearchResults()
-  }
+  },
 )
 
 const toggleUserDialog = (event: PointerEvent) => {
@@ -74,33 +74,33 @@ const userMenuItems = ref([
       {
         label: 'Benutzerverwaltung',
         icon: 'pi pi-users',
-        command: () => router.push('/admin/users/all')
+        command: () => router.push('/admin/users/all'),
       },
       {
         label: 'Filme & Serien',
         vicon: 'fa-tv',
-        command: () => router.push('/admin/movies/genres')
+        command: () => router.push('/admin/movies/genres'),
       },
       {
         label: 'Spiele',
         vicon: 'fa-gamepad',
-        command: () => router.push('/admin/games/genres')
+        command: () => router.push('/admin/games/genres'),
       },
       {
         label: 'Musik',
         vicon: 'fa-music',
-        command: () => router.push('/admin/music/genres')
+        command: () => router.push('/admin/music/genres'),
       },
       {
         label: 'Rezepte',
         vicon: 'fa-utensils',
-        command: () => router.push('/admin/recipes/mealTypes')
+        command: () => router.push('/admin/recipes/mealTypes'),
       },
       {
         label: 'Software',
         vicon: 'fa-laptop-code',
-        command: () => router.push('/admin/softwares/genres')
-      }
+        command: () => router.push('/admin/softwares/genres'),
+      },
     ],
   },
   {
@@ -109,7 +109,7 @@ const userMenuItems = ref([
       {
         label: 'Passwort ändern',
         icon: 'pi pi-cog',
-        command: () => changePasswordDialog.value = true
+        command: () => (changePasswordDialog.value = true),
       },
       {
         label: 'Abmelden',
@@ -124,33 +124,33 @@ const searchResultGroups = ref([
   {
     label: 'Filme',
     icon: 'fa-film',
-    path: '/movies/'
+    path: '/movies/',
   },
   {
     label: 'Serien',
     icon: 'fa-tv',
-    path: '/series/'
+    path: '/series/',
   },
   {
     label: 'Spiele',
     icon: 'fa-gamepad',
-    path: '/games/'
+    path: '/games/',
   },
   {
     label: 'Musik',
     icon: 'fa-music',
-    path: '/music/'
+    path: '/music/',
   },
   {
     label: 'Rezepte',
     icon: 'fa-utensils',
-    path: '/recipes/'
+    path: '/recipes/',
   },
   {
     label: 'Software',
     icon: 'fa-laptop-code',
-    path: '/software/'
-  }
+    path: '/software/',
+  },
 ])
 
 const defaultLoginFormValues = reactive<{
@@ -226,12 +226,15 @@ const onLoginFormSubmit = async () => {
 }
 
 const onChangePasswordFormSubmit = async () => {
-  const response = await authStore.changePassword(changePasswordFormValues.currentPassword, changePasswordFormValues.newPassword)
+  const response = await authStore.changePassword(
+    changePasswordFormValues.currentPassword,
+    changePasswordFormValues.newPassword,
+  )
   if (response === false) {
     toast.add({
       severity: 'error',
       summary: 'Passwortänderung fehlgeschlagen',
-      life: 5000
+      life: 5000,
     })
   } else {
     changePasswordDialog.value = false
@@ -239,7 +242,7 @@ const onChangePasswordFormSubmit = async () => {
     toast.add({
       severity: 'success',
       summary: 'Passwort erfolgreich geändert',
-      life: 3000
+      life: 3000,
     })
   }
 }
@@ -313,25 +316,27 @@ const executeSearch = async (event: { query: string }) => {
 
 const filterSearchResults = () => {
   if (state.searchResults) {
-    const filteredResults = Object.values(state.searchResults).map((result) => {
-      if (!result.content || result.content.length === 0) {
-        return null
-      }
-      const group = searchResultGroups.value.find((group) => group.label === result.label)
-      return {
-        label: result.label + ` (${result.totalElements})`,
-        icon: group?.icon ?? '',
-        items: result.content.map((item) => {
-          return {
-            label: item.name,
-            id: item.id,
-            logo: item.posterFilepath ?? '',
-            path: group?.path ?? '',
-            rating: item.ratingValue ?? 0
-          }
-        }),
-      }
-    }).filter((v): v is NonNullable<typeof v> => !!v)
+    const filteredResults = Object.values(state.searchResults)
+      .map((result) => {
+        if (!result.content || result.content.length === 0) {
+          return null
+        }
+        const group = searchResultGroups.value.find((group) => group.label === result.label)
+        return {
+          label: result.label + ` (${result.totalElements})`,
+          icon: group?.icon ?? '',
+          items: result.content.map((item) => {
+            return {
+              label: item.name,
+              id: item.id,
+              logo: item.posterFilepath ?? '',
+              path: group?.path ?? '',
+              rating: item.ratingValue ?? 0,
+            }
+          }),
+        }
+      })
+      .filter((v): v is NonNullable<typeof v> => !!v)
     state.filteredSearchResults = filteredResults
   } else {
     state.filteredSearchResults = []
@@ -401,7 +406,7 @@ function onDarkThemeChange() {
           </g>
         </svg>
 
-        <span>Janick's MediaDB{{ props.isAdminPanel ? ' Admin Panel' : ''}}</span>
+        <span>Janick's MediaDB{{ props.isAdminPanel ? ' Admin Panel' : '' }}</span>
       </router-link>
     </div>
 
@@ -527,7 +532,11 @@ function onDarkThemeChange() {
                   <template #item="{ item, props }">
                     <a v-ripple class="flex items-center" v-bind="props.action">
                       <v-icon v-if="item.vicon" :name="item.vicon" />
-                      <i v-else :class="item.icon" style="margin-left: 2.6px; margin-right: 2.6px;" />
+                      <i
+                        v-else
+                        :class="item.icon"
+                        style="margin-left: 2.6px; margin-right: 2.6px"
+                      />
                       <span>{{ item.label }}</span>
                     </a>
                   </template>
@@ -642,7 +651,10 @@ function onDarkThemeChange() {
                 class="flex-auto"
                 autofocus
               />
-              <InputIcon class="cursor-pointer" @click="changeCurrentPasswordMask = !changeCurrentPasswordMask">
+              <InputIcon
+                class="cursor-pointer"
+                @click="changeCurrentPasswordMask = !changeCurrentPasswordMask"
+              >
                 <Eye v-if="changeCurrentPasswordMask" />
                 <EyeSlash v-else />
               </InputIcon>
@@ -664,7 +676,10 @@ function onDarkThemeChange() {
                 placeholder="Neues Passwort"
                 class="flex-auto"
               />
-              <InputIcon class="cursor-pointer" @click="changeNewPasswordMask = !changeNewPasswordMask">
+              <InputIcon
+                class="cursor-pointer"
+                @click="changeNewPasswordMask = !changeNewPasswordMask"
+              >
                 <Eye v-if="changeNewPasswordMask" />
                 <EyeSlash v-else />
               </InputIcon>

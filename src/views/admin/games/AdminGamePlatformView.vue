@@ -1,6 +1,18 @@
 <script setup lang="ts">
-import { Column, ContextMenu, DataTable, InputText, Message, type DataTableRowContextMenuEvent } from 'primevue'
-import { createGamePlatform, deleteGamePlatform, editGamePlatform, getPageableGamePlatforms } from '@/api/networks/platforms.network'
+import {
+  Column,
+  ContextMenu,
+  DataTable,
+  InputText,
+  Message,
+  type DataTableRowContextMenuEvent,
+} from 'primevue'
+import {
+  createGamePlatform,
+  deleteGamePlatform,
+  editGamePlatform,
+  getPageableGamePlatforms,
+} from '@/api/networks/platforms.network'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useToast } from 'primevue/usetoast'
 import type { Platform } from '@/types/common'
@@ -41,15 +53,15 @@ const state = reactive<{
   deleteDialogVisible: false,
   deleteDialogPlatformName: '',
   deleteDialogPlatformId: 0,
-  selectedContextGamePlatform: null
+  selectedContextGamePlatform: null,
 })
 
 const headers = computed(() => [
   {
     key: 'name',
     title: 'Name',
-    sortable: true
-  }
+    sortable: true,
+  },
 ])
 
 const contextMenuModel = ref([
@@ -59,7 +71,7 @@ const contextMenuModel = ref([
     command: () => {
       if (state.selectedContextGamePlatform == null) return
       showEditGamePlatformDialog(state.selectedContextGamePlatform)
-    }
+    },
   },
   {
     label: 'Löschen',
@@ -68,8 +80,8 @@ const contextMenuModel = ref([
     command: () => {
       if (state.selectedContextGamePlatform == null) return
       showDeleteGamePlatformDialog(state.selectedContextGamePlatform)
-    }
-  }
+    },
+  },
 ])
 
 const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
@@ -80,19 +92,19 @@ const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
 const createGamePlatformInitialValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const createGamePlatformFormValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const editGamePlatformFormValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const onCreateGamePlatformFormSubmit = async (e: { valid: boolean }) => {
@@ -110,7 +122,7 @@ const onCreateGamePlatformFormSubmit = async (e: { valid: boolean }) => {
     toast.add({
       severity: 'success',
       summary: 'Plattform "' + createGamePlatformFormValues.name + '" erfolgreich erstellt',
-      life: 3000
+      life: 3000,
     })
     state.createDialogVisible = false
   }
@@ -118,19 +130,22 @@ const onCreateGamePlatformFormSubmit = async (e: { valid: boolean }) => {
 }
 
 const onEditGamePlatformFormSubmit = async () => {
-  const editGamePlatformResponse = await editGamePlatform(state.editDialogPlatformId, editGamePlatformFormValues)
+  const editGamePlatformResponse = await editGamePlatform(
+    state.editDialogPlatformId,
+    editGamePlatformFormValues,
+  )
 
   if (editGamePlatformResponse === false) {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Bearbeiten der Plattform "' + editGamePlatformFormValues.name + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Plattform "' + editGamePlatformFormValues.name + '" erfolgreich bearbeitet',
-      life: 3000
+      life: 3000,
     })
   }
   state.editDialogVisible = false
@@ -144,13 +159,13 @@ const onDeleteGamePlatformFormSubmit = async () => {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Löschen der Plattform "' + state.deleteDialogPlatformName + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Plattform "' + state.deleteDialogPlatformName + '" erfolgreich gelöscht',
-      life: 3000
+      life: 3000,
     })
   }
   state.deleteDialogVisible = false
@@ -180,16 +195,10 @@ const showDeleteGamePlatformDialog = async (platform: Platform) => {
 }
 
 watch(
-  () => [
-    state.page,
-    state.pageSize,
-    state.sortBy,
-    state.sortDir,
-    state.searchName
-  ],
+  () => [state.page, state.pageSize, state.sortBy, state.sortDir, state.searchName],
   () => {
     fetchGamePlatforms()
-  }
+  },
 )
 
 const fetchGamePlatforms = async () => {
@@ -200,7 +209,7 @@ const fetchGamePlatforms = async () => {
     page: String(state.page),
     sortBy: state.sortBy,
     sortDir: state.sortDir,
-    name: state.searchName ? state.searchName : ''
+    name: state.searchName ? state.searchName : '',
   }
 
   const response = await getPageableGamePlatforms(params)
@@ -218,9 +227,17 @@ onMounted(() => {
 <template>
   <div class="card">
     <div class="font-semibold text-xl mb-4">Plattformübersicht (Spiele)</div>
-    <ContextMenu ref="cm" :model="contextMenuModel" @hide="state.selectedContextGamePlatform = null">
+    <ContextMenu
+      ref="cm"
+      :model="contextMenuModel"
+      @hide="state.selectedContextGamePlatform = null"
+    >
       <template #item="{ item, props }">
-        <a class="flex items-center" v-bind="props.action" :style="{ 'background-color': item.color, 'border-radius': '2px' }">
+        <a
+          class="flex items-center"
+          v-bind="props.action"
+          :style="{ 'background-color': item.color, 'border-radius': '2px' }"
+        >
           <span :class="item.icon" />
           <span class="ml-2">{{ item.label }}</span>
         </a>
@@ -327,11 +344,7 @@ onMounted(() => {
       header="Plattform bearbeiten"
       :style="{ width: '32rem' }"
     >
-      <Form
-        v-slot="$editForm"
-        @submit="onEditGamePlatformFormSubmit"
-        class="formgrid grid"
-      >
+      <Form v-slot="$editForm" @submit="onEditGamePlatformFormSubmit" class="formgrid grid">
         <div class="field col-12">
           <IftaLabel>
             <InputText
@@ -344,13 +357,9 @@ onMounted(() => {
             />
             <label for="name">Name</label>
           </IftaLabel>
-          <Message
-            v-if="$editForm.name?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-            >{{ $editForm.name.error?.message }}</Message
-          >
+          <Message v-if="$editForm.name?.invalid" severity="error" size="small" variant="simple">{{
+            $editForm.name.error?.message
+          }}</Message>
         </div>
         <div class="field col-6">
           <Button type="submit" severity="success" label="Bestätigen" />
@@ -374,11 +383,7 @@ onMounted(() => {
             severity="secondary"
             @click="state.deleteDialogVisible = false"
           />
-          <Button
-            label="Löschen"
-            severity="danger"
-            @click="onDeleteGamePlatformFormSubmit"
-          />
+          <Button label="Löschen" severity="danger" @click="onDeleteGamePlatformFormSubmit" />
         </div>
       </div>
     </Dialog>

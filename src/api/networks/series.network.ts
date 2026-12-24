@@ -1,4 +1,4 @@
-import http from '@/api/http'
+import { http } from '@/api/http'
 import { getParamsFromPath, getPathWithParams, convertParamsToURL } from '@/helpers/url.helper'
 import type { SeriesInput } from '@/types/common'
 
@@ -61,7 +61,7 @@ const deleteSeries = async (id: number) => {
     let path = SERIES_ENDPOINTS.deleteSeries
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -77,7 +77,7 @@ const editSeries = async (id: number, body: SeriesInput) => {
     let path = SERIES_ENDPOINTS.editSeries
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.put(path, body)
@@ -117,5 +117,13 @@ const addRating = async (id: number, rating: number) => {
   }
 }
 
-export { getPageableSeries, getSeriesById, createNewSeries, deleteSeries, editSeries, getSeriesFiles, addRating, SERIES_ENDPOINTS }
-export default { getPageableSeries }
+export {
+  getPageableSeries,
+  getSeriesById,
+  createNewSeries,
+  deleteSeries,
+  editSeries,
+  getSeriesFiles,
+  addRating,
+  SERIES_ENDPOINTS,
+}

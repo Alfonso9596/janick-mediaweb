@@ -1,4 +1,4 @@
-import http from '@/api/http'
+import { http } from '@/api/http'
 import { getParamsFromPath, getPathWithParams, convertParamsToURL } from '@/helpers/url.helper'
 import type { PlatformInput } from '@/types/common'
 
@@ -12,7 +12,7 @@ const PLATFORMS_ENDPOINTS = {
   editGamePlatform: '/platforms/games/:id',
   editSoftwarePlatform: '/platforms/softwares/:id',
   deleteGamePlatform: '/platforms/games/:id',
-  deleteSoftwarePlatform: '/platforms/softwares/:id'
+  deleteSoftwarePlatform: '/platforms/softwares/:id',
 }
 
 const getPageableGamePlatforms = async (params?: Record<string, string | string[]>) => {
@@ -96,7 +96,7 @@ const editGamePlatform = async (id: number, body: PlatformInput) => {
     let path = PLATFORMS_ENDPOINTS.editGamePlatform
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.put(path, body)
@@ -112,7 +112,7 @@ const editSoftwarePlatform = async (id: number, body: PlatformInput) => {
     let path = PLATFORMS_ENDPOINTS.editSoftwarePlatform
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.put(path, body)
@@ -128,7 +128,7 @@ const deleteGamePlatform = async (id: number) => {
     let path = PLATFORMS_ENDPOINTS.deleteGamePlatform
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -144,7 +144,7 @@ const deleteSoftwarePlatform = async (id: number) => {
     let path = PLATFORMS_ENDPOINTS.deleteSoftwarePlatform
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -155,4 +155,15 @@ const deleteSoftwarePlatform = async (id: number) => {
   }
 }
 
-export { getPageableGamePlatforms, getPageableSoftwarePlatforms, getAllGamePlatforms, getAllSoftwarePlatforms, createGamePlatform, createSoftwarePlatform, editGamePlatform, editSoftwarePlatform, deleteGamePlatform, deleteSoftwarePlatform }
+export {
+  getPageableGamePlatforms,
+  getPageableSoftwarePlatforms,
+  getAllGamePlatforms,
+  getAllSoftwarePlatforms,
+  createGamePlatform,
+  createSoftwarePlatform,
+  editGamePlatform,
+  editSoftwarePlatform,
+  deleteGamePlatform,
+  deleteSoftwarePlatform,
+}

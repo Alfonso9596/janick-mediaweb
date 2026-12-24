@@ -11,7 +11,7 @@ const state = reactive<{
 }>({
   softwareList: [],
   totalRecords: 0,
-  loading: false
+  loading: false,
 })
 
 const softwareAmount = ref(0)
@@ -40,7 +40,7 @@ watch(
   () => state.totalRecords,
   () => {
     updateSoftwareCount()
-  }
+  },
 )
 </script>
 

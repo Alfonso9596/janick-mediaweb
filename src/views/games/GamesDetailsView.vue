@@ -28,7 +28,7 @@ const state = reactive<{
     genres: [],
     platforms: [],
     ratingAmount: 0,
-    ratingValue: 0
+    ratingValue: 0,
   },
   files: [],
   loading: false,
@@ -83,13 +83,7 @@ onBeforeMount(() => {
   <div class="card">
     <div class="grid grid-cols-4 gap-2" style="display: grid">
       <div class="col-span-4" style="font-size: 1.5rem">
-        <Button
-          @click="router.go(-1)"
-          iconOnly
-          rounded
-          aria-label="Zurück"
-          class="mr-2"
-        >
+        <Button @click="router.go(-1)" iconOnly rounded aria-label="Zurück" class="mr-2">
           <ArrowLeft />
         </Button>
         {{ state.game.name }} ({{ state.game.year }})
@@ -114,7 +108,12 @@ onBeforeMount(() => {
         </div>
         <div class="col-span-2">
           <span class="mr-2">Plattformen:</span>
-          <Chip class="mr-2" v-for="platform in state.game.platforms" :key="platform" :label="platform" />
+          <Chip
+            class="mr-2"
+            v-for="platform in state.game.platforms"
+            :key="platform"
+            :label="platform"
+          />
         </div>
       </div>
       <TreeStructure
@@ -124,10 +123,7 @@ onBeforeMount(() => {
         :mediaId="state.game.id"
         :mediaType="mediaType"
       />
-      <CommentSection
-        :mediaId="state.game.id"
-        :mediaType="mediaType"
-      />
+      <CommentSection :mediaId="state.game.id" :mediaType="mediaType" />
     </div>
   </div>
 </template>

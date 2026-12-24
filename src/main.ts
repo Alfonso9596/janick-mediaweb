@@ -22,7 +22,20 @@ import {
   FaUtensils,
 } from 'oh-vue-icons/icons/fa'
 
-addIcons(FaBlackTie, FaBuffer, FaFilm, FaGamepad, FaHome, FaLaptopCode, FaList, FaMusic, FaTv, FaUser, FaUserShield, FaUtensils)
+addIcons(
+  FaBlackTie,
+  FaBuffer,
+  FaFilm,
+  FaGamepad,
+  FaHome,
+  FaLaptopCode,
+  FaList,
+  FaMusic,
+  FaTv,
+  FaUser,
+  FaUserShield,
+  FaUtensils,
+)
 
 import App from './App.vue'
 import router from './router'

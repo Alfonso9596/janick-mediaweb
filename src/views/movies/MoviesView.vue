@@ -1,9 +1,22 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { getPageableMovies, createNewMovie, editMovie, deleteMovie } from '@/api/networks/movies.network'
+import {
+  getPageableMovies,
+  createNewMovie,
+  editMovie,
+  deleteMovie,
+} from '@/api/networks/movies.network'
 import { uploadNewPoster } from '@/api/networks/files.network'
 import { useMovieStore } from '@/stores/movies.store'
-import { Column, ContextMenu, DataTable, FileUpload, type DataTableRowClickEvent, type DataTableRowContextMenuEvent, type FileUploadSelectEvent } from 'primevue'
+import {
+  Column,
+  ContextMenu,
+  DataTable,
+  FileUpload,
+  type DataTableRowClickEvent,
+  type DataTableRowContextMenuEvent,
+  type FileUploadSelectEvent,
+} from 'primevue'
 import { useRoute } from 'vue-router'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
 import { z } from 'zod'
@@ -61,7 +74,7 @@ const state = reactive<{
   deleteDialogVisible: false,
   deleteDialogMovieName: '',
   deleteDialogMovieId: 0,
-  selectedContextMovie: null
+  selectedContextMovie: null,
 })
 
 const defaultFormValues = reactive<{
@@ -188,7 +201,7 @@ const headers = computed(() => [
   {
     key: 'ratingValue',
     title: 'Bewertung',
-    rating: true
+    rating: true,
   },
 ])
 
@@ -197,30 +210,34 @@ const contextMenuModel = ref([
     label: 'Bearbeiten',
     icon: 'pi pi-pencil',
     disabled: () => {
-      return (authStore.decodedToken?.sub !== state.selectedContextMovie?.user?.username) &&
-        (!authStore.isUserAdmin())
+      return (
+        authStore.decodedToken?.sub !== state.selectedContextMovie?.user?.username &&
+        !authStore.isUserAdmin()
+      )
     },
     command: () => {
       if (state.selectedContextMovie == null) return
       showEditDialog(state.selectedContextMovie)
-    }
+    },
   },
   {
-    separator: true
+    separator: true,
   },
   {
     label: 'Löschen',
     icon: 'pi pi-trash',
     color: '#c73c3c',
     disabled: () => {
-      return (authStore.decodedToken?.sub !== state.selectedContextMovie?.user?.username) &&
-        (!authStore.isUserAdmin())
+      return (
+        authStore.decodedToken?.sub !== state.selectedContextMovie?.user?.username &&
+        !authStore.isUserAdmin()
+      )
     },
     command: () => {
       if (state.selectedContextMovie == null) return
       showDeleteDialog(state.selectedContextMovie)
-    }
-  }
+    },
+  },
 ])
 
 const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
@@ -305,7 +322,8 @@ const onCreateFormSubmit = async (e: { valid: boolean }) => {
       if (!posterResponse) {
         toast.add({
           severity: 'error',
-          summary: 'Ein Poster für "' + createFormValues.name + '" konnte nicht hochgeladen werden.',
+          summary:
+            'Ein Poster für "' + createFormValues.name + '" konnte nicht hochgeladen werden.',
           life: 5000,
         })
         return
@@ -349,13 +367,13 @@ const onEditFormSubmit = async () => {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Bearbeiten des Films "' + editFormValues.name + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Film "' + editFormValues.name + '" erfolgreich bearbeitet',
-      life: 3000
+      life: 3000,
     })
   }
 
@@ -370,13 +388,13 @@ const onDeleteFormSubmit = async () => {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Löschen des Films "' + state.deleteDialogMovieName + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Film "' + state.deleteDialogMovieName + '" erfolgreich gelöscht',
-      life: 3000
+      life: 3000,
     })
   }
   state.deleteDialogVisible = false
@@ -437,7 +455,11 @@ onMounted(() => {
     <div class="font-semibold text-xl mb-4">Filme</div>
     <ContextMenu ref="cm" :model="contextMenuModel" @hide="state.selectedContextMovie = null">
       <template #item="{ item, props }">
-        <a class="flex items-center" v-bind="props.action" :style="{ 'background-color': item.color, 'border-radius': '2px' }">
+        <a
+          class="flex items-center"
+          v-bind="props.action"
+          :style="{ 'background-color': item.color, 'border-radius': '2px' }"
+        >
           <span :class="item.icon" />
           <span class="ml-2">{{ item.label }}</span>
         </a>
@@ -493,7 +515,11 @@ onMounted(() => {
               <i class="pi pi-search" />
             </InputIcon>
             <InputText v-model="state.searchName" placeholder="Suche..." />
-            <InputIcon v-if="state.searchName" class="cursor-pointer" @click="state.searchName = ''">
+            <InputIcon
+              v-if="state.searchName"
+              class="cursor-pointer"
+              @click="state.searchName = ''"
+            >
               <Times />
             </InputIcon>
           </IconField>
@@ -621,7 +647,7 @@ onMounted(() => {
               optionValue="name"
               name="genres"
               placeholder="Genre auswählen"
-              @update:modelValue="(e) => createFormValues.genres = e"
+              @update:modelValue="(e) => (createFormValues.genres = e)"
               :loading="state.genreListLoading"
               :disabled="state.genreListLoading"
             />
@@ -722,13 +748,9 @@ onMounted(() => {
             />
             <label for="name">Name</label>
           </IftaLabel>
-          <Message
-            v-if="$editForm.name?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-            >{{ $editForm.name.error?.message }}</Message
-          >
+          <Message v-if="$editForm.name?.invalid" severity="error" size="small" variant="simple">{{
+            $editForm.name.error?.message
+          }}</Message>
         </div>
         <div class="field col-12 md:col-6">
           <IftaLabel>
@@ -741,13 +763,9 @@ onMounted(() => {
             />
             <label for="year">Erscheinungsjahr</label>
           </IftaLabel>
-          <Message
-            v-if="$editForm.year?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-            >{{ $editForm.year.error?.message }}</Message
-          >
+          <Message v-if="$editForm.year?.invalid" severity="error" size="small" variant="simple">{{
+            $editForm.year.error?.message
+          }}</Message>
         </div>
         <div class="field col-12">
           <IftaLabel>
@@ -791,7 +809,7 @@ onMounted(() => {
               optionValue="name"
               placeholder="Genre auswählen"
               name="genres"
-              @update:modelValue="(e) => editFormValues.genres = e"
+              @update:modelValue="(e) => (editFormValues.genres = e)"
               :loading="state.genreListLoading"
               :disabled="state.genreListLoading"
             />
@@ -820,11 +838,7 @@ onMounted(() => {
             severity="secondary"
             @click="state.deleteDialogVisible = false"
           />
-          <Button
-            label="Löschen"
-            severity="danger"
-            @click="onDeleteFormSubmit"
-          />
+          <Button label="Löschen" severity="danger" @click="onDeleteFormSubmit" />
         </div>
       </div>
     </Dialog>

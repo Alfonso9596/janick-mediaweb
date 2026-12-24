@@ -31,4 +31,3 @@ httpForm.interceptors.request.use(
 )
 
 export { http, httpForm }
-export default http

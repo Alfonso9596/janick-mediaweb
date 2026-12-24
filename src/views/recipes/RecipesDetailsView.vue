@@ -15,7 +15,7 @@ const currentRoute = useRoute()
 const toast = useToast()
 
 const state = reactive<{
-  recipe: Recipe,
+  recipe: Recipe
   files: FileItem[]
   loading: boolean
 }>({
@@ -30,17 +30,17 @@ const state = reactive<{
     glutenfree: false,
     lactosefree: false,
     ratingAmount: 0,
-    ratingValue: 0
+    ratingValue: 0,
   },
   files: [],
-  loading: false
+  loading: false,
 })
 
 const mediaType = ref<MediaType>('RECIPE')
 
 const fetchRecipeById = async () => {
   state.loading = true
-  const response = await getRecipeById(String(currentRoute.params.id)) || {}
+  const response = (await getRecipeById(String(currentRoute.params.id))) || {}
   state.recipe = response
   state.loading = false
 }
@@ -59,14 +59,14 @@ const setRating = async (rating: number) => {
       severity: 'success',
       summary: 'Bewertung hinzugefügt',
       detail: `Deine Bewertung von ${rating} wurde hinzugefügt.`,
-      life: 3000
+      life: 3000,
     })
     fetchRecipeById()
   } catch {
     toast.add({
       severity: 'error',
       summary: 'Bewertung konnte nicht hinzugefügt werden. Bitte versuche es später erneut.',
-      life: 5000
+      life: 5000,
     })
   }
 }
@@ -85,13 +85,7 @@ onBeforeMount(() => {
   <div class="card">
     <div class="grid grid-cols-4 gap-2" style="display: grid">
       <div class="col-span-4" style="font-size: 1.5rem">
-        <Button
-          @click="router.go(-1)"
-          iconOnly
-          rounded
-          aria-label="Zurück"
-          class="mr-2"
-        >
+        <Button @click="router.go(-1)" iconOnly rounded aria-label="Zurück" class="mr-2">
           <ArrowLeft />
         </Button>
         {{ state.recipe.name }}
@@ -118,7 +112,12 @@ onBeforeMount(() => {
           <span class="mt-2" style="display: block">{{ state.recipe.description }}</span>
         </div>
         <div class="col-span-2">
-          <Chip class="mr-2" v-for="mealType in state.recipe.mealTypes" :key="mealType" :label="mealType" />
+          <Chip
+            class="mr-2"
+            v-for="mealType in state.recipe.mealTypes"
+            :key="mealType"
+            :label="mealType"
+          />
         </div>
       </div>
       <TreeStructure
@@ -128,10 +127,7 @@ onBeforeMount(() => {
         :mediaId="state.recipe.id"
         :mediaType="mediaType"
       />
-      <CommentSection
-        :mediaId="state.recipe.id"
-        :mediaType="mediaType"
-      />
+      <CommentSection :mediaId="state.recipe.id" :mediaType="mediaType" />
     </div>
   </div>
 </template>

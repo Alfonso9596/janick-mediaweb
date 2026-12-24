@@ -1,9 +1,22 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { getPageableSoftwares, createNewSoftware, editSoftware, deleteSoftware } from '@/api/networks/softwares.network'
+import {
+  getPageableSoftwares,
+  createNewSoftware,
+  editSoftware,
+  deleteSoftware,
+} from '@/api/networks/softwares.network'
 import { uploadNewPoster } from '@/api/networks/files.network'
 import { useSoftwareStore } from '@/stores/softwares.store'
-import { Column, ContextMenu, DataTable, FileUpload, type DataTableRowClickEvent, type DataTableRowContextMenuEvent, type FileUploadSelectEvent } from 'primevue'
+import {
+  Column,
+  ContextMenu,
+  DataTable,
+  FileUpload,
+  type DataTableRowClickEvent,
+  type DataTableRowContextMenuEvent,
+  type FileUploadSelectEvent,
+} from 'primevue'
 import { useRoute } from 'vue-router'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
 import { z } from 'zod'
@@ -68,7 +81,7 @@ const state = reactive<{
   deleteDialogVisible: false,
   deleteDialogSoftwareName: '',
   deleteDialogSoftwareId: 0,
-  selectedContextSoftware: null
+  selectedContextSoftware: null,
 })
 
 const defaultFormValues = reactive<{
@@ -82,7 +95,7 @@ const defaultFormValues = reactive<{
   description: '',
   year: 2026,
   genres: [],
-  platforms: []
+  platforms: [],
 })
 
 const createFormValues = reactive<{
@@ -98,7 +111,7 @@ const createFormValues = reactive<{
   year: 2026,
   genres: [],
   platforms: [],
-  posterFile: null
+  posterFile: null,
 })
 
 const editFormValues = reactive<{
@@ -112,7 +125,7 @@ const editFormValues = reactive<{
   description: '',
   year: 2026,
   genres: [],
-  platforms: []
+  platforms: [],
 })
 
 watch(
@@ -120,7 +133,7 @@ watch(
   () => {
     fetchSoftwares()
     softwareStore.setSoftwaresPageSize(state.pageSize)
-  }
+  },
 )
 
 watch(
@@ -128,7 +141,7 @@ watch(
   () => {
     fetchSoftwares()
     softwareStore.setSoftwaresPage(state.page)
-  }
+  },
 )
 
 watch(
@@ -136,7 +149,7 @@ watch(
   () => {
     fetchSoftwares()
     softwareStore.setSoftwaresSortBy(state.sortBy)
-  }
+  },
 )
 
 watch(
@@ -144,62 +157,62 @@ watch(
   () => {
     fetchSoftwares()
     softwareStore.setSoftwaresSortDir(state.sortDir)
-  }
+  },
 )
 
 watch(
   () => currentRoute.query,
   () => {
     fetchSoftwares()
-  }
+  },
 )
 
 watch(
   () => state.searchName,
   () => {
     fetchSoftwares()
-  }
+  },
 )
 
 watch(
   () => state.searchGenre,
   () => {
     fetchSoftwares()
-  }
+  },
 )
 
 watch(
   () => state.searchPlatform,
   () => {
     fetchSoftwares()
-  }
+  },
 )
 
 const headers = computed(() => [
   {
     key: 'posterFilepath',
     title: '',
-    image: true
+    image: true,
   },
   {
     key: 'name',
     title: 'Name',
-    sortable: true
+    sortable: true,
   },
   {
     key: 'description',
-    title: 'Beschreibung'
+    title: 'Beschreibung',
   },
   {
     key: 'year',
     title: 'Erscheinungsjahr',
-    sortable: true
+    sortable: true,
   },
   {
     key: 'ratingValue',
     title: 'Bewertung',
-    rating: true
-  }
+    rating: true,
+  },
 ])
 
 const contextMenuModel = ref([
@@ -207,30 +220,34 @@ const contextMenuModel = ref([
     label: 'Bearbeiten',
     icon: 'pi pi-pencil',
     disabled: () => {
-      return (authStore.decodedToken?.sub !== state.selectedContextSoftware?.user?.username) &&
-        (!authStore.isUserAdmin())
+      return (
+        authStore.decodedToken?.sub !== state.selectedContextSoftware?.user?.username &&
+        !authStore.isUserAdmin()
+      )
     },
     command: () => {
       if (state.selectedContextSoftware == null) return
       showEditDialog(state.selectedContextSoftware)
-    }
+    },
   },
   {
-    separator: true
+    separator: true,
   },
   {
     label: 'Löschen',
     icon: 'pi pi-trash',
     color: '#c73c3c',
     disabled: () => {
-      return (authStore.decodedToken?.sub !== state.selectedContextSoftware?.user?.username) &&
-        (!authStore.isUserAdmin())
+      return (
+        authStore.decodedToken?.sub !== state.selectedContextSoftware?.user?.username &&
+        !authStore.isUserAdmin()
+      )
     },
     command: () => {
       if (state.selectedContextSoftware == null) return
       showDeleteDialog(state.selectedContextSoftware)
-    }
-  }
+    },
+  },
 ])
 
 const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
@@ -253,7 +270,7 @@ const fetchSoftwares = async () => {
     ...currentRoute.query,
     name: state.searchName ? state.searchName : '',
     genre: state.searchGenre ? state.searchGenre : '',
-    platform: state.searchPlatform ? state.searchPlatform : ''
+    platform: state.searchPlatform ? state.searchPlatform : '',
   }
 
   const response = await getPageableSoftwares(params)
@@ -291,15 +308,13 @@ const resolver = ref(
     z.object({
       name: z.string().min(1, { message: 'Der Name wird benötigt.' }),
       year: z.union([
-        z
-          .number()
-          .lt(new Date().getFullYear() + 1, {
-            message: 'Software aus der Zukunft wird nicht akzeptiert.',
-          }),
-        z.literal(null)
-      ])
-    })
-  )
+        z.number().lt(new Date().getFullYear() + 1, {
+          message: 'Software aus der Zukunft wird nicht akzeptiert.',
+        }),
+        z.literal(null),
+      ]),
+    }),
+  ),
 )
 
 const onCreateFormSubmit = async (e: { valid: boolean }) => {
@@ -310,14 +325,15 @@ const onCreateFormSubmit = async (e: { valid: boolean }) => {
         'SOFTWARE',
         createFormValues.name,
         '',
-        String(createFormValues.year)
+        String(createFormValues.year),
       )
 
       if (!posterResponse) {
         toast.add({
           severity: 'error',
-          summary: 'Ein Poster für "' + createFormValues.name + '" konnte nicht hochgeladen werden.',
-          life: 5000
+          summary:
+            'Ein Poster für "' + createFormValues.name + '" konnte nicht hochgeladen werden.',
+          life: 5000,
         })
         return
       }
@@ -330,14 +346,14 @@ const onCreateFormSubmit = async (e: { valid: boolean }) => {
         toast.add({
           severity: 'error',
           summary: 'Das Bild wurde hochgeladen, aber die Software wurde nicht gespeichert',
-          life: 5000
+          life: 5000,
         })
         return
       } else {
         toast.add({
           severity: 'error',
           summary: 'Die Software "' + createFormValues.name + '" existiert bereits',
-          life: 5000
+          life: 5000,
         })
         return
       }
@@ -345,7 +361,7 @@ const onCreateFormSubmit = async (e: { valid: boolean }) => {
     toast.add({
       severity: 'success',
       summary: 'Die Software "' + createFormValues.name + '" wurde gespeichert',
-      life: 3000
+      life: 3000,
     })
     state.createDialogVisible = false
     fetchSoftwares()
@@ -360,13 +376,13 @@ const onEditFormSubmit = async () => {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Bearbeiten der Software "' + editFormValues.name + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Software "' + editFormValues.name + '" erfolgreich bearbeitet',
-      life: 3000
+      life: 3000,
     })
   }
 
@@ -381,13 +397,13 @@ const onDeleteFormSubmit = async () => {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Löschen der Software "' + state.deleteDialogSoftwareName + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Software "' + state.deleteDialogSoftwareName + '" erfolgreich gelöscht',
-      life: 3000
+      life: 3000,
     })
   }
   state.deleteDialogVisible = false
@@ -449,7 +465,11 @@ onMounted(() => {
     <div class="font-semibold text-xl mb-4">Software</div>
     <ContextMenu ref="cm" :model="contextMenuModel" @hide="state.selectedContextSoftware = null">
       <template #item="{ item, props }">
-        <a class="flex items-center" v-bind="props.action" :style="{ 'background-color': item.color, 'border-radius': '2px' }">
+        <a
+          class="flex items-center"
+          v-bind="props.action"
+          :style="{ 'background-color': item.color, 'border-radius': '2px' }"
+        >
           <span :class="item.icon" />
           <span class="ml-2">{{ item.label }}</span>
         </a>
@@ -518,7 +538,11 @@ onMounted(() => {
               <i class="pi pi-search" />
             </InputIcon>
             <InputText v-model="state.searchName" placeholder="Suche..." />
-            <InputIcon v-if="state.searchName" class="cursor-pointer" @click="state.searchName = ''">
+            <InputIcon
+              v-if="state.searchName"
+              class="cursor-pointer"
+              @click="state.searchName = ''"
+            >
               <Times />
             </InputIcon>
           </IconField>
@@ -627,7 +651,7 @@ onMounted(() => {
               optionValue="name"
               placeholder="Genre auswählen"
               name="genres"
-              @update:modelValue="(e) => createFormValues.genres = e"
+              @update:modelValue="(e) => (createFormValues.genres = e)"
               :loading="state.genreListLoading"
               :disabled="state.genreListLoading"
             />
@@ -642,7 +666,7 @@ onMounted(() => {
               optionValue="name"
               placeholder="Plattform auswählen"
               name="platforms"
-              @update:modelValue="(e) => createFormValues.platforms = e"
+              @update:modelValue="(e) => (createFormValues.platforms = e)"
               :loading="state.platformListLoading"
               :disabled="state.platformListLoading"
             />
@@ -695,7 +719,8 @@ onMounted(() => {
                     </div>
                     <span
                       class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden"
-                      >{{ files[0]?.name }}</span>
+                      >{{ files[0]?.name }}</span
+                    >
                   </div>
                 </div>
               </div>
@@ -742,13 +767,9 @@ onMounted(() => {
             />
             <label for="name">Name</label>
           </IftaLabel>
-          <Message
-            v-if="$editForm.name?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-            >{{ $editForm.name.error?.message }}</Message
-          >
+          <Message v-if="$editForm.name?.invalid" severity="error" size="small" variant="simple">{{
+            $editForm.name.error?.message
+          }}</Message>
         </div>
         <div class="field col-12 md:col-6">
           <IftaLabel>
@@ -761,12 +782,9 @@ onMounted(() => {
             />
             <label for="year">Erscheinungsjahr</label>
           </IftaLabel>
-          <Message
-            v-if="$editForm.year?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-            >{{ $editForm.year.error?.message }}</Message>
+          <Message v-if="$editForm.year?.invalid" severity="error" size="small" variant="simple">{{
+            $editForm.year.error?.message
+          }}</Message>
         </div>
         <div class="field col-12">
           <IftaLabel>
@@ -791,7 +809,7 @@ onMounted(() => {
               optionValue="name"
               placeholder="Genre auswählen"
               name="genres"
-              @update:modelValue="(e) => editFormValues.genres = e"
+              @update:modelValue="(e) => (editFormValues.genres = e)"
               :loading="state.genreListLoading"
               :disabled="state.genreListLoading"
             />
@@ -807,7 +825,7 @@ onMounted(() => {
               optionValue="name"
               placeholder="Plattform auswählen"
               name="platforms"
-              @update:modelValue="(e) => editFormValues.platforms = e"
+              @update:modelValue="(e) => (editFormValues.platforms = e)"
               :loading="state.platformListLoading"
               :disabled="state.platformListLoading"
             />
@@ -836,11 +854,7 @@ onMounted(() => {
             severity="secondary"
             @click="state.deleteDialogVisible = false"
           />
-          <Button
-            label="Löschen"
-            severity="danger"
-            @click="onDeleteFormSubmit"
-          />
+          <Button label="Löschen" severity="danger" @click="onDeleteFormSubmit" />
         </div>
       </div>
     </Dialog>

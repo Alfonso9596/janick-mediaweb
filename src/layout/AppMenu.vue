@@ -17,7 +17,7 @@ const model = ref([
       { label: 'Alle Serien', vicon: 'fa-tv', to: '/series', key: '1-0' },
       //{ label: 'Bestbewertet', icon: 'pi pi-fw pi-star', to: '/series?sortBy=ratingValue:desc' },
     ],
-    key: '1'
+    key: '1',
   },
   {
     label: 'Spiele',
@@ -33,7 +33,7 @@ const model = ref([
         key: '2-1'
       },*/
     ],
-    key: '2'
+    key: '2',
   },
   {
     label: 'Musik',
@@ -41,22 +41,18 @@ const model = ref([
       { label: 'Alle Musik', vicon: 'fa-music', to: '/music', key: '3-0' },
       //{ label: 'Bestbewertet', icon: 'pi pi-fw pi-star', to: '/music?sortBy=ratingValue:desc' },
     ],
-    key: '3'
+    key: '3',
   },
   {
     label: 'Rezepte',
-    items: [
-      { label: 'Alle Rezepte', vicon: 'fa-utensils', to: '/recipes', key: '4-0'},
-    ],
-    key: '4'
+    items: [{ label: 'Alle Rezepte', vicon: 'fa-utensils', to: '/recipes', key: '4-0' }],
+    key: '4',
   },
   {
     label: 'Software',
-    items: [
-      { label: 'Alle Software', vicon: 'fa-laptop-code', to: '/softwares', key: '5-0'}
-    ],
-    key: '5'
-  }
+    items: [{ label: 'Alle Software', vicon: 'fa-laptop-code', to: '/softwares', key: '5-0' }],
+    key: '5',
+  },
 ])
 </script>
 

@@ -1,6 +1,11 @@
 import { defineStore } from 'pinia'
 import { ref, type Ref } from 'vue'
-import AuthenticationNetwork from '@/api/networks/authentication.network'
+import {
+  changePasswordRequest,
+  loginRequest,
+  refreshTokenRequest,
+  registerRequest,
+} from '@/api/networks/authentication.network'
 
 enum AUTH_KEYS {
   ACCESS_TOKEN = 'ACCESS_TOKEN',
@@ -32,7 +37,7 @@ async function register(username: string | undefined, password: string | undefin
   if (!username || !password) {
     return false
   }
-  const response = await AuthenticationNetwork.registerReqeust(username, password)
+  const response = await registerRequest(username, password)
   if (!response) {
     return false
   }
@@ -44,7 +49,7 @@ async function changePassword(currentPassword: string, newPassword: string) {
   if (!currentPassword || !newPassword) {
     return false
   }
-  const response = await AuthenticationNetwork.changePasswordRequest(currentPassword, newPassword)
+  const response = await changePasswordRequest(currentPassword, newPassword)
   if (!response) {
     return false
   }
@@ -152,7 +157,7 @@ export const useAuthStore = defineStore('auth', () => {
     if (!username || !password) {
       return false
     }
-    const response = await AuthenticationNetwork.loginRequest(username, password)
+    const response = await loginRequest(username, password)
     if (!response) {
       return false
     }
@@ -172,7 +177,7 @@ export const useAuthStore = defineStore('auth', () => {
     if (!isTokenValid(decodedRefreshToken.value)) {
       return false
     }
-    const response = await AuthenticationNetwork.refreshTokenRequest(refreshToken.value)
+    const response = await refreshTokenRequest(refreshToken.value)
     if (!response) {
       return false
     }
@@ -194,6 +199,6 @@ export const useAuthStore = defineStore('auth', () => {
     isAuthenticatedAsync,
     hasRole,
     hasAnyRole,
-    isUserAdmin
+    isUserAdmin,
   }
 })

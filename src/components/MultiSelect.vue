@@ -5,36 +5,36 @@ import { Checkbox, Select, type SelectChangeEvent } from 'primevue'
 const props = defineProps({
   initialValue: {
     type: Array,
-    default: () => ([])
+    default: () => [],
   },
   items: {
     type: Array,
-    default: () => ([])
+    default: () => [],
   },
   optionLabel: {
     type: String,
-    default: () => ('name')
+    default: () => 'name',
   },
   optionValue: {
     type: String,
-    default: () => ('name')
+    default: () => 'name',
   },
   placeholder: {
     type: String,
-    default: () => ('Placeholder')
+    default: () => 'Placeholder',
   },
   fluid: {
     type: Boolean,
-    default: () => (true)
+    default: () => true,
   },
   disabled: {
     type: Boolean,
-    default: () => (false)
+    default: () => false,
   },
   loading: {
     type: Boolean,
-    default: () => (false)
-  }
+    default: () => false,
+  },
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -46,21 +46,24 @@ const emitModelValue = (event: SelectChangeEvent) => {
 }
 
 const selectedValues = ref<unknown[]>(
-  (props.items as Record<string, unknown>[]).filter((i) =>
-    (props.initialValue as unknown[]).includes(i[props.optionValue])
-  ).map((i) => i[props.optionValue])
+  (props.items as Record<string, unknown>[])
+    .filter((i) => (props.initialValue as unknown[]).includes(i[props.optionValue]))
+    .map((i) => i[props.optionValue]),
 )
 
 const getLabel = () => {
   if (selectedValues.value.length === 0) {
     return ''
   }
-  const firstItem = (props.items as Record<string, unknown>[]).find((v) => v[props.optionValue] === selectedValues.value[0])
+  const firstItem = (props.items as Record<string, unknown>[]).find(
+    (v) => v[props.optionValue] === selectedValues.value[0],
+  )
   const first = firstItem?.[props.optionLabel] ?? selectedValues.value[0]
   return selectedValues.value.length > 1 ? `${first} +${selectedValues.value.length - 1}` : first
 }
 
-const isItemSelected = (item: Record<string, unknown>) => selectedValues.value.includes(item[props.optionValue])
+const isItemSelected = (item: Record<string, unknown>) =>
+  selectedValues.value.includes(item[props.optionValue])
 
 const selectAll = () => {
   selectedValues.value = (props.items as Record<string, unknown>[]).map(
@@ -95,7 +98,9 @@ const unselectAll = () => {
     <template #header>
       <div class="flex items-center gap-1 px-3 pt-2">
         <Button variant="text" size="small" @click="selectAll">Alle auswählen</Button>
-        <Button variant="text" size="small" severity="secondary" @click="unselectAll">Auswahl aufheben</Button>
+        <Button variant="text" size="small" severity="secondary" @click="unselectAll"
+          >Auswahl aufheben</Button
+        >
       </div>
     </template>
     <template #value="slotProps">

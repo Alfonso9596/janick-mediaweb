@@ -14,7 +14,7 @@ const ADMIN_ENDPOINTS = {
   allGames: '/admin/games',
   allMusic: '/admin/music',
   allRecipes: '/admin/recipes',
-  allSoftwares: '/admin/softwares'
+  allSoftwares: '/admin/softwares',
 }
 
 const getPageableUsers = async (params?: Record<string, string | string[]>) => {
@@ -147,4 +147,16 @@ const getAllSoftwares = async () => {
   }
 }
 
-export { getPageableUsers, createUser, deleteUser, editUser, getAllRoles, getAllMovies, getAllSeries, getAllGames, getAllMusic, getAllRecipes, getAllSoftwares }
+export {
+  getPageableUsers,
+  createUser,
+  deleteUser,
+  editUser,
+  getAllRoles,
+  getAllMovies,
+  getAllSeries,
+  getAllGames,
+  getAllMusic,
+  getAllRecipes,
+  getAllSoftwares,
+}

@@ -28,10 +28,10 @@ const state = reactive<{
     description: '',
     genres: [],
     ratingAmount: 0,
-    ratingValue: 0
+    ratingValue: 0,
   },
   files: [],
-  loading: false
+  loading: false,
 })
 
 const mediaType = ref<MediaType>('MUSIC')
@@ -57,7 +57,7 @@ const setRating = async (rating: number) => {
       severity: 'success',
       summary: 'Bewertung hinzugefügt',
       detail: `Deine Bewertung von ${rating} wurde hinzugefügt.`,
-      life: 3000
+      life: 3000,
     })
     fetchMusicById()
   } catch {
@@ -83,16 +83,11 @@ onBeforeMount(() => {
   <div class="card">
     <div class="grid grid-cols-4 gap-2" style="display: grid">
       <div class="col-span-4" style="font-size: 1.5rem">
-        <Button
-          @click="router.go(-1)"
-          iconOnly
-          rounded
-          aria-label="Zurück"
-          class="mr-2"
-        >
+        <Button @click="router.go(-1)" iconOnly rounded aria-label="Zurück" class="mr-2">
           <ArrowLeft />
         </Button>
-        {{ state.music.artist ? state.music.name + ' - ' + state.music.artist : state.music.name }} ({{ state.music.year }})
+        {{ state.music.artist ? state.music.name + ' - ' + state.music.artist : state.music.name }}
+        ({{ state.music.year }})
       </div>
       <div class="col-span-4">
         <RatingOverview @update:modelValue="setRating" :item="state.music" />
@@ -120,10 +115,7 @@ onBeforeMount(() => {
         :mediaId="state.music.id"
         :mediaType="mediaType"
       />
-      <CommentSection
-        :mediaId="state.music.id"
-        :mediaType="mediaType"
-      />
+      <CommentSection :mediaId="state.music.id" :mediaType="mediaType" />
     </div>
   </div>
 </template>

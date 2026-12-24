@@ -1,6 +1,18 @@
 <script setup lang="ts">
-import { Column, ContextMenu, DataTable, InputText, Message, type DataTableRowContextMenuEvent } from 'primevue'
-import { createGameGenre, deleteGameGenre, editGameGenre, getPageableGameGenres } from '@/api/networks/genres.network'
+import {
+  Column,
+  ContextMenu,
+  DataTable,
+  InputText,
+  Message,
+  type DataTableRowContextMenuEvent,
+} from 'primevue'
+import {
+  createGameGenre,
+  deleteGameGenre,
+  editGameGenre,
+  getPageableGameGenres,
+} from '@/api/networks/genres.network'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useToast } from 'primevue/usetoast'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
@@ -43,15 +55,15 @@ const state = reactive<{
   deleteDialogVisible: false,
   deleteDialogGenreName: '',
   deleteDialogGenreId: 0,
-  selectedContextGameGenre: null
+  selectedContextGameGenre: null,
 })
 
 const headers = computed(() => [
   {
     key: 'name',
     title: 'Name',
-    sortable: true
-  }
+    sortable: true,
+  },
 ])
 
 const contextMenuModel = ref([
@@ -61,7 +73,7 @@ const contextMenuModel = ref([
     command: () => {
       if (state.selectedContextGameGenre == null) return
       showEditGameGenreDialog(state.selectedContextGameGenre)
-    }
+    },
   },
   {
     label: 'Löschen',
@@ -70,8 +82,8 @@ const contextMenuModel = ref([
     command: () => {
       if (state.selectedContextGameGenre == null) return
       showDeleteGameGenreDialog(state.selectedContextGameGenre)
-    }
-  }
+    },
+  },
 ])
 
 const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
@@ -82,27 +94,27 @@ const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
 const createGameGenreInitialValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const createGameGenreFormValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const editGameGenreFormValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const resolver = ref(
   zodResolver(
     z.object({
-      name: z.string().min(3, 'Das Genre muss mindestends 3 Zeichen lang sein.')
-    })
-  )
+      name: z.string().min(3, 'Das Genre muss mindestends 3 Zeichen lang sein.'),
+    }),
+  ),
 )
 
 const onCreateGameGenreFormSubmit = async (e: { valid: boolean }) => {
@@ -120,7 +132,7 @@ const onCreateGameGenreFormSubmit = async (e: { valid: boolean }) => {
     toast.add({
       severity: 'success',
       summary: 'Genre "' + createGameGenreFormValues.name + '" erfolgreich erstellt',
-      life: 3000
+      life: 3000,
     })
     state.createDialogVisible = false
   }
@@ -128,19 +140,22 @@ const onCreateGameGenreFormSubmit = async (e: { valid: boolean }) => {
 }
 
 const onEditGameGenreFormSubmit = async () => {
-  const editGameGenreResponse = await editGameGenre(state.editDialogGenreId, editGameGenreFormValues)
+  const editGameGenreResponse = await editGameGenre(
+    state.editDialogGenreId,
+    editGameGenreFormValues,
+  )
 
   if (editGameGenreResponse === false) {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Bearbeiten des Genres "' + editGameGenreFormValues.name + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Genre "' + editGameGenreFormValues.name + '" erfolgreich bearbeitet',
-      life: 3000
+      life: 3000,
     })
   }
   state.editDialogVisible = false
@@ -154,13 +169,13 @@ const onDeleteGameGenreFormSubmit = async () => {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Löschen des Genres "' + state.deleteDialogGenreName + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Genre "' + state.deleteDialogGenreName + '" erfolgreich gelöscht',
-      life: 3000
+      life: 3000,
     })
   }
   state.deleteDialogVisible = false
@@ -190,16 +205,10 @@ const showDeleteGameGenreDialog = async (genre: Genre) => {
 }
 
 watch(
-  () => [
-    state.page,
-    state.pageSize,
-    state.sortBy,
-    state.sortDir,
-    state.searchName
-  ],
+  () => [state.page, state.pageSize, state.sortBy, state.sortDir, state.searchName],
   () => {
     fetchGameGenres()
-  }
+  },
 )
 
 const fetchGameGenres = async () => {
@@ -210,7 +219,7 @@ const fetchGameGenres = async () => {
     page: String(state.page),
     sortBy: state.sortBy,
     sortDir: state.sortDir,
-    name: state.searchName ? state.searchName : ''
+    name: state.searchName ? state.searchName : '',
   }
 
   const response = await getPageableGameGenres(params)
@@ -231,7 +240,11 @@ onMounted(() => {
     <div class="font-semibold text-xl mb-4">Genreübersicht (Spiele)</div>
     <ContextMenu ref="cm" :model="contextMenuModel" @hide="state.selectedContextGameGenre = null">
       <template #item="{ item, props }">
-        <a class="flex items-center" v-bind="props.action" :style="{ 'background-color': item.color, 'border-radius': '2px' }">
+        <a
+          class="flex items-center"
+          v-bind="props.action"
+          :style="{ 'background-color': item.color, 'border-radius': '2px' }"
+        >
           <span :class="item.icon" />
           <span class="ml-2">{{ item.label }}</span>
         </a>
@@ -357,13 +370,9 @@ onMounted(() => {
             />
             <label for="name">Name</label>
           </IftaLabel>
-          <Message
-            v-if="$editForm.name?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-            >{{ $editForm.name.error?.message }}</Message
-          >
+          <Message v-if="$editForm.name?.invalid" severity="error" size="small" variant="simple">{{
+            $editForm.name.error?.message
+          }}</Message>
         </div>
         <div class="field col-6">
           <Button type="submit" severity="success" label="Bestätigen" />
@@ -387,11 +396,7 @@ onMounted(() => {
             severity="secondary"
             @click="state.deleteDialogVisible = false"
           />
-          <Button
-            label="Löschen"
-            severity="danger"
-            @click="onDeleteGameGenreFormSubmit"
-          />
+          <Button label="Löschen" severity="danger" @click="onDeleteGameGenreFormSubmit" />
         </div>
       </div>
     </Dialog>

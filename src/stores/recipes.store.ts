@@ -5,12 +5,12 @@ export enum RECIPES_KEYS {
   RECIPES_PAGE = 'RECIPES_PAGE',
   RECIPES_PAGE_SIZE = 'RECIPES_PAGE_SIZE',
   RECIPES_SORT_BY = 'RECIPES_SORT_BY',
-  RECIPES_SORT_DIR = 'RECIPES_SORT_DIR'
+  RECIPES_SORT_DIR = 'RECIPES_SORT_DIR',
 }
 
 export const useRecipeStore = defineStore('recipes', () => {
   const recipesPage: Ref<number> = ref(
-    Number(localStorage.getItem(RECIPES_KEYS.RECIPES_PAGE) ?? '0')
+    Number(localStorage.getItem(RECIPES_KEYS.RECIPES_PAGE) ?? '0'),
   )
 
   function setRecipesPage(page: number): void {
@@ -19,7 +19,7 @@ export const useRecipeStore = defineStore('recipes', () => {
   }
 
   const recipesPageSize: Ref<number> = ref(
-    Number(localStorage.getItem(RECIPES_KEYS.RECIPES_PAGE_SIZE) ?? '10')
+    Number(localStorage.getItem(RECIPES_KEYS.RECIPES_PAGE_SIZE) ?? '10'),
   )
 
   function setRecipesPageSize(pageSize: number): void {
@@ -28,7 +28,7 @@ export const useRecipeStore = defineStore('recipes', () => {
   }
 
   const recipesSortBy: Ref<string> = ref(
-    String(localStorage.getItem(RECIPES_KEYS.RECIPES_SORT_BY) ?? 'id')
+    String(localStorage.getItem(RECIPES_KEYS.RECIPES_SORT_BY) ?? 'id'),
   )
 
   function setRecipesSortBy(sortBy: string): void {
@@ -37,7 +37,7 @@ export const useRecipeStore = defineStore('recipes', () => {
   }
 
   const recipesSortDir: Ref<string> = ref(
-    String(localStorage.getItem(RECIPES_KEYS.RECIPES_SORT_DIR) ?? 'asc')
+    String(localStorage.getItem(RECIPES_KEYS.RECIPES_SORT_DIR) ?? 'asc'),
   )
 
   function setRecipesSortDir(sortDir: string): void {
@@ -53,6 +53,6 @@ export const useRecipeStore = defineStore('recipes', () => {
     recipesSortBy,
     setRecipesSortBy,
     recipesSortDir,
-    setRecipesSortDir
+    setRecipesSortDir,
   }
 })

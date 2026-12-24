@@ -11,9 +11,15 @@ import {
   InputText,
   Label,
   Message,
-  type DataTableRowContextMenuEvent
+  type DataTableRowContextMenuEvent,
 } from 'primevue'
-import { getAllRoles, getPageableUsers, createUser, deleteUser, editUser } from '@/api/networks/admin.network'
+import {
+  getAllRoles,
+  getPageableUsers,
+  createUser,
+  deleteUser,
+  editUser,
+} from '@/api/networks/admin.network'
 import { useAuthStore } from '@/stores/auth.store'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
@@ -68,7 +74,7 @@ const state = reactive<{
   deleteDialogVisible: false,
   deleteDialogUsername: '',
   deleteDialogUserId: 0,
-  selectedContextUser: null
+  selectedContextUser: null,
 })
 
 const headers = computed(() => [
@@ -99,10 +105,10 @@ const contextMenuModel = ref([
     command: () => {
       if (state.selectedContextUser == null) return
       showEditUserDialog(state.selectedContextUser)
-    }
+    },
   },
   {
-    separator: true
+    separator: true,
   },
   {
     label: 'Löschen',
@@ -112,8 +118,8 @@ const contextMenuModel = ref([
     command: () => {
       if (state.selectedContextUser == null) return
       showDeleteUserDialog(state.selectedContextUser)
-    }
-  }
+    },
+  },
 ])
 
 const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
@@ -177,7 +183,7 @@ const editUserResolver = ref(
   ),
 )
 
-const onCreateUserFormSubmit = async (e: { valid: boolean}) => {
+const onCreateUserFormSubmit = async (e: { valid: boolean }) => {
   if (e.valid) {
     const createUserResponse = await createUser(createUserFormValues)
 
@@ -333,7 +339,11 @@ onMounted(() => {
     <div class="font-semibold text-xl mb-4">Benutzerübersicht</div>
     <ContextMenu ref="cm" :model="contextMenuModel" @hide="state.selectedContextUser = null">
       <template #item="{ item, props }">
-        <a class="flex items-center" v-bind="props.action" :style="{ 'background-color': item.color, 'border-radius': '2px' }">
+        <a
+          class="flex items-center"
+          v-bind="props.action"
+          :style="{ 'background-color': item.color, 'border-radius': '2px' }"
+        >
           <span :class="item.icon" />
           <span class="ml-2">{{ item.label }}</span>
         </a>
@@ -456,7 +466,7 @@ onMounted(() => {
               optionValue="name"
               placeholder="Rolle auswählen"
               name="roles"
-              @update:modelValue="(e) => createUserFormValues.roles = e"
+              @update:modelValue="(e) => (createUserFormValues.roles = e)"
             />
             <label for="roles">Rollen</label>
           </IftaLabel>
@@ -488,11 +498,7 @@ onMounted(() => {
         </div>
         <div class="field col-12 md:col-6">
           <div class="flex gap-1 pt-2">
-            <Checkbox
-              v-model="createUserFormValues.isEnabled"
-              name="isEnabled"
-              :binary="true"
-            />
+            <Checkbox v-model="createUserFormValues.isEnabled" name="isEnabled" :binary="true" />
             <Label for="isEnabled" class="ml-2">Benutzer aktivieren</Label>
           </div>
         </div>
@@ -545,7 +551,7 @@ onMounted(() => {
               optionValue="name"
               placeholder="Rolle auswählen"
               name="roles"
-              @update:modelValue="(e) => editUserFormValues.roles = e"
+              @update:modelValue="(e) => (editUserFormValues.roles = e)"
             />
             <label for="roles">Rollen</label>
           </IftaLabel>
@@ -588,11 +594,7 @@ onMounted(() => {
         </div>
         <div class="field col-12 md:col-6">
           <div class="flex gap-1 pt-2">
-            <Checkbox
-              v-model="editUserFormValues.isEnabled"
-              name="isEnabled"
-              :binary="true"
-            />
+            <Checkbox v-model="editUserFormValues.isEnabled" name="isEnabled" :binary="true" />
             <Label for="isEnabled" class="ml-2">Benutzer aktivieren</Label>
           </div>
         </div>
@@ -618,11 +620,7 @@ onMounted(() => {
             severity="secondary"
             @click="state.deleteDialogVisible = false"
           />
-          <Button
-            @click="onDeleteUserSubmit"
-            label="Löschen"
-            severity="danger"
-          />
+          <Button @click="onDeleteUserSubmit" label="Löschen" severity="danger" />
         </div>
       </div>
     </Dialog>

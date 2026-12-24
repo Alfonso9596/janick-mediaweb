@@ -1,4 +1,4 @@
-import http from '@/api/http'
+import { http } from '@/api/http'
 import { getParamsFromPath, getPathWithParams, convertParamsToURL } from '@/helpers/url.helper'
 import type { GameInput } from '@/types/common'
 
@@ -61,7 +61,7 @@ const deleteGame = async (id: number) => {
     let path = GAMES_ENDPOINTS.deleteGame
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -77,7 +77,7 @@ const editGame = async (id: number, body: GameInput) => {
     let path = GAMES_ENDPOINTS.editGame
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.put(path, body)
@@ -117,5 +117,13 @@ const addRating = async (id: number, rating: number) => {
   }
 }
 
-export { getPageableGames, getGameById, createNewGame, deleteGame, editGame, getGameFiles, addRating, GAMES_ENDPOINTS }
-export default { getPageableGames }
+export {
+  getPageableGames,
+  getGameById,
+  createNewGame,
+  deleteGame,
+  editGame,
+  getGameFiles,
+  addRating,
+  GAMES_ENDPOINTS,
+}

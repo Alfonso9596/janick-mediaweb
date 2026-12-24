@@ -11,7 +11,7 @@ const state = reactive<{
 }>({
   musicList: [],
   totalRecords: 0,
-  loading: false
+  loading: false,
 })
 
 const musicAmount = ref(0)
@@ -41,7 +41,7 @@ watch(
   () => state.totalRecords,
   () => {
     updateMusicCount()
-  }
+  },
 )
 </script>
 

@@ -1,29 +1,34 @@
 <script setup lang="ts">
-import { createNewComment, getPageableComments, likeComment, unlikeComment } from '@/api/networks/comments.network';
-import type { Comment, MediaType } from '@/types/common';
-import { Avatar, useToast } from 'primevue';
-import { reactive, ref, watch, type PropType } from 'vue';
-import CommentForm from './CommentForm.vue';
+import {
+  createNewComment,
+  getPageableComments,
+  likeComment,
+  unlikeComment,
+} from '@/api/networks/comments.network'
+import type { Comment, MediaType } from '@/types/common'
+import { Avatar, useToast } from 'primevue'
+import { reactive, ref, watch, type PropType } from 'vue'
+import CommentForm from './CommentForm.vue'
 
 const toast = useToast()
 
 const props = defineProps({
   comment: {
     type: Object as PropType<Comment>,
-    required: true
+    required: true,
   },
   mediaId: {
     type: Number,
-    required: true
+    required: true,
   },
   mediaType: {
     type: String as PropType<MediaType>,
-    required: true
+    required: true,
   },
   replyAmount: {
     type: Number,
-    required: true
-  }
+    required: true,
+  },
 })
 
 const state = reactive<{
@@ -37,7 +42,7 @@ const state = reactive<{
   replyFormVisible: false,
   replySubmitting: false,
   page: 0,
-  last: true
+  last: true,
 })
 
 const expandedReplies = ref(false)
@@ -49,7 +54,7 @@ const likeCount = ref(props.comment.likes)
 const likeLoading = ref(false)
 
 const emit = defineEmits<{
-  refresh: [];
+  refresh: []
 }>()
 
 const commentInput = reactive<{
@@ -61,27 +66,27 @@ const commentInput = reactive<{
   content: '',
   mediaId: String(props.mediaId),
   mediaType: props.mediaType,
-  parentCommentId: String(props.comment.id)
+  parentCommentId: String(props.comment.id),
 })
 
 watch(
   () => props.comment.likedByUser,
   (value) => {
     liked.value = value
-  }
+  },
 )
 
 watch(
   () => props.comment.likes,
   (value) => {
     likeCount.value = value
-  }
+  },
 )
 
 function formatDate(dateString: string): string {
   return Intl.DateTimeFormat(undefined, {
     dateStyle: 'medium',
-    timeStyle: 'short'
+    timeStyle: 'short',
   }).format(new Date(dateString))
 }
 
@@ -119,7 +124,7 @@ async function loadReplies(loadMore = false) {
     page: String(state.page),
     pageSize: '10',
     sortBy: 'createdAt',
-    sortDir: 'desc'
+    sortDir: 'desc',
   }
 
   try {
@@ -133,7 +138,6 @@ async function loadReplies(loadMore = false) {
 
     state.last = response.last
     state.repliesLoaded = true
-
   } catch {
     if (loadMore) {
       state.page--
@@ -141,7 +145,7 @@ async function loadReplies(loadMore = false) {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Laden der antworten',
-      life: 5000
+      life: 5000,
     })
   } finally {
     repliesLoading.value = false
@@ -167,14 +171,14 @@ async function submitReply(content: string) {
     toast.add({
       severity: 'error',
       summary: 'Kommentar konnte nicht erstellt werden',
-      life: 5000
+      life: 5000,
     })
   } finally {
     state.replySubmitting = false
     toast.add({
       severity: 'success',
       summary: 'Kommentar wurde erstellt',
-      life: 3000
+      life: 3000,
     })
   }
 }
@@ -198,7 +202,7 @@ async function toggleLike() {
     toast.add({
       severity: 'error',
       summary: 'Der "Gefällt mir" Status konnte nicht geändert werden',
-      life: 5000
+      life: 5000,
     })
   } finally {
     likeLoading.value = false
@@ -209,10 +213,7 @@ async function toggleLike() {
 <template>
   <article class="comment-item">
     <div class="comment-item__header">
-      <Avatar
-        :label="props.comment.user.username?.charAt(0).toUpperCase() ?? '?'"
-        shape="circle"
-      />
+      <Avatar :label="props.comment.user.username?.charAt(0).toUpperCase() ?? '?'" shape="circle" />
 
       <div class="comment-item__author">
         <strong>{{ props.comment.user.username }}</strong>
@@ -300,63 +301,3 @@ async function toggleLike() {
     </div>
   </article>
 </template>
-
-<style scoped>
-.comment-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-}
-
-.comment-item__header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.comment-item__author {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-}
-
-.comment-item__author small {
-    color: var(--p-text-muted-color);
-    font-size: 0.8rem;
-}
-
-.comment-item__content {
-    margin: 0;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.comment-item__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-}
-
-.comment-item__reply-form {
-    margin-left: 2.5rem;
-}
-
-.comment-item__replies {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-left: 1.5rem;
-    padding-left: 1rem;
-    border-left: 2px solid var(--p-content-border-color);
-}
-
-.comment-item__loading,
-.comment-item__empty {
-    color: var(--p-text-muted-color);
-    font-size: 0.875rem;
-}
-
-.comment-item__empty {
-    margin: 0;
-}
-</style>

@@ -28,18 +28,8 @@ import router from '@/router'
         <div class="text-surface-600 dark:text-surface-200 mb-8">
           Sie haben keinen Zugriff auf diese Seite
         </div>
-        <Button
-          class="mb-3"
-          outlined
-          @click="router.go(-1)"
-          label="Zurück"
-          severity="secondary"
-        />
-        <Button
-          @click="router.push('/')"
-          label="Homepage"
-          severity="primary"
-        />
+        <Button class="mb-3" outlined @click="router.go(-1)" label="Zurück" severity="secondary" />
+        <Button @click="router.push('/')" label="Homepage" severity="primary" />
       </div>
     </div>
   </div>

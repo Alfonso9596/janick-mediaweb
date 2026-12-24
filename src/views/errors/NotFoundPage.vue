@@ -25,21 +25,9 @@ import router from '@/router'
         <h1 class="text-surface-900 dark:text-surface-0 font-bold text-3xl lg:text-5xl mb-2">
           Not Found
         </h1>
-        <div class="text-surface-600 dark:text-surface-200 mb-8">
-          Diese Seite existiert nicht
-        </div>
-        <Button
-          class="mb-3"
-          outlined
-          @click="router.go(-2)"
-          label="Zurück"
-          severity="secondary"
-        />
-        <Button
-          @click="router.push('/')"
-          label="Homepage"
-          severity="primary"
-        />
+        <div class="text-surface-600 dark:text-surface-200 mb-8">Diese Seite existiert nicht</div>
+        <Button class="mb-3" outlined @click="router.go(-2)" label="Zurück" severity="secondary" />
+        <Button @click="router.push('/')" label="Homepage" severity="primary" />
       </div>
     </div>
   </div>

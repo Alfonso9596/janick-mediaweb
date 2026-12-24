@@ -6,24 +6,28 @@ import '@vueup/vue-quill/dist/vue-quill.snow.prod.css'
 const props = defineProps({
   content: {
     type: String,
-    default: () => ('')
+    default: () => '',
   },
   contentType: {
     type: String as PropType<'text' | 'delta' | 'html'>,
-    default: () => ('text')
-  }
+    default: () => 'text',
+  },
 })
 
 const emit = defineEmits(['update:content'])
 
 const editorContent = computed({
   get: () => props.content,
-  set: (value: string) => emit('update:content', value)
+  set: (value: string) => emit('update:content', value),
 })
-
 </script>
 <template>
-  <QuillEditor class="quill-editor" v-model:content="editorContent" :content-type="props.contentType" toolbar="#quill-toolbar">
+  <QuillEditor
+    class="quill-editor"
+    v-model:content="editorContent"
+    :content-type="props.contentType"
+    toolbar="#quill-toolbar"
+  >
     <template #toolbar>
       <div id="quill-toolbar" class="quill-toolbar">
         <span class="ql-formats">

@@ -79,14 +79,14 @@ const routes = [
         path: '/softwares',
         name: 'Software',
         component: () => import('@/views/softwares/SoftwaresView.vue'),
-        meta: { requiresAuth: true, roles: ['USER', 'ADMIN']}
+        meta: { requiresAuth: true, roles: ['USER', 'ADMIN'] },
       },
       {
         path: '/softwares/:id',
         name: 'softwaresDetails',
         component: () => import('@/views/softwares/SoftwaresDetailsView.vue'),
-        meta: { requiresAuth: true, roles: ['USER', 'ADMIN']}
-      }
+        meta: { requiresAuth: true, roles: ['USER', 'ADMIN'] },
+      },
     ],
   },
   // Administration Routes
@@ -108,38 +108,38 @@ const routes = [
       {
         path: '/admin/movies/genres',
         component: () => import('@/views/admin/movies/AdminMovieGenreView.vue'),
-        meta: { requiresAuth: true, roles: ['ADMIN'] }
+        meta: { requiresAuth: true, roles: ['ADMIN'] },
       },
       {
         path: '/admin/games/genres',
         component: () => import('@/views/admin/games/AdminGameGenreView.vue'),
-        meta: { requiresAuth: true, roles: ['ADMIN'] }
+        meta: { requiresAuth: true, roles: ['ADMIN'] },
       },
       {
         path: '/admin/games/platforms',
         component: () => import('@/views/admin/games/AdminGamePlatformView.vue'),
-        meta: { requiresAuth: true, roles: ['ADMIN'] }
+        meta: { requiresAuth: true, roles: ['ADMIN'] },
       },
       {
         path: '/admin/music/genres',
         component: () => import('@/views/admin/music/AdminMusicGenreView.vue'),
-        meta: { requiresAuth: true, roles: ['ADMIN'] }
+        meta: { requiresAuth: true, roles: ['ADMIN'] },
       },
       {
         path: '/admin/recipes/mealTypes',
         component: () => import('@/views/admin/recipes/AdminRecipeMealTypeView.vue'),
-        meta: { requiresAuth: true, roles: ['ADMIN'] }
+        meta: { requiresAuth: true, roles: ['ADMIN'] },
       },
       {
         path: '/admin/softwares/genres',
         component: () => import('@/views/admin/softwares/AdminSoftwareGenreView.vue'),
-        meta: { requiresAuth: true, roles: ['ADMIN']}
+        meta: { requiresAuth: true, roles: ['ADMIN'] },
       },
       {
         path: '/admin/softwares/platforms',
         component: () => import('@/views/admin/softwares/AdminSoftwarePlatformView.vue'),
-        meta: { requiresAuth: true, roles: ['ADMIN']}
-      }
+        meta: { requiresAuth: true, roles: ['ADMIN'] },
+      },
     ],
   },
   // Error Pages
@@ -152,7 +152,7 @@ const routes = [
     path: '/:notFound',
     name: 'NotFound',
     component: () => import('@/views/errors/NotFoundPage.vue'),
-  }
+  },
 ]
 
 const router = createRouter({

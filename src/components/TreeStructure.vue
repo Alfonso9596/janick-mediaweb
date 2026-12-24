@@ -3,7 +3,7 @@ import { computed, reactive, ref, watch, type PropType } from 'vue'
 import { TreeTable, Column, ProgressBar, useToast } from 'primevue'
 import { CloudUpload, Plus, Times } from '@primeicons/vue'
 import type { TreeNode } from 'primevue/treenode'
-import type { FileItem, MediaType} from '@/types/common'
+import type { FileItem, MediaType } from '@/types/common'
 import { uploadFile } from '@/api/networks/files.network'
 import { formatSize, formatSpeed } from '@/helpers/format.helper.ts'
 import { type AxiosProgressEvent } from 'axios'
@@ -23,18 +23,18 @@ const props = defineProps({
   },
   mediaType: {
     type: String as PropType<MediaType>,
-    default: ''
+    default: '',
   },
   mediaId: {
     type: Number,
-    default: 0
-  }
+    default: 0,
+  },
 })
 
 const state = reactive<{
   uploadFileDialogVisible: boolean
   mediaFile: File | null
-  uploading: boolean,
+  uploading: boolean
   uploadProgress: number
   uploadSpeed: number
   uploadTimeLeft: number
@@ -46,7 +46,7 @@ const state = reactive<{
   uploadProgress: 0,
   uploadSpeed: 0,
   uploadTimeLeft: 0,
-  uploadFileSize: 0
+  uploadFileSize: 0,
 })
 
 const inputRef = ref<HTMLInputElement | null>(null)
@@ -57,55 +57,55 @@ watch(
     if (props.files.length > 0) {
       numeratedTreeConfig()
     }
-  }
+  },
 )
 
 const fileType = computed(() => [
   {
     key: 'FOLDER',
     label: 'Ordner',
-    icon: 'pi pi-folder'
+    icon: 'pi pi-folder',
   },
   {
     key: 'ZIP',
     label: 'ZIP',
-    icon: 'pi pi-box'
+    icon: 'pi pi-box',
   },
   {
     key: 'VIDEO',
     label: 'Video',
-    icon: 'pi pi-video'
+    icon: 'pi pi-video',
   },
   {
     key: 'AUDIO',
     label: 'Audio',
-    icon: 'pi pi-headphones'
+    icon: 'pi pi-headphones',
   },
   {
     key: 'TEXT',
     label: 'Text',
-    icon: 'pi pi-text'
+    icon: 'pi pi-text',
   },
   {
     key: 'PDF',
     label: 'PDF',
-    icon: 'pi pi-file-pdf'
+    icon: 'pi pi-file-pdf',
   },
   {
     key: 'IMAGE',
     label: 'Bild',
-    icon: 'pi pi-image'
+    icon: 'pi pi-image',
   },
   {
     key: 'EXE',
     label: 'Ausführbare Datei',
-    icon: 'pi pi-cog'
+    icon: 'pi pi-cog',
   },
   {
     key: 'UNKNOWN',
     label: 'Unbekannt',
-    icon: 'pi pi-question'
-  }
+    icon: 'pi pi-question',
+  },
 ])
 
 const treeConfig = computed<TreeNode[]>(() => {
@@ -152,37 +152,32 @@ const handleFileUpload = async () => {
   }
 
   try {
-    await uploadFile(
-      state.mediaFile,
-      props.mediaType,
-      props.mediaId,
-      {
-        onUploadProgress: (progressEvent: AxiosProgressEvent) => {
-          const total = progressEvent.total ?? 0
-          state.uploadProgress = total > 0 ? Math.round((progressEvent.loaded / total) * 100) : 0
+    await uploadFile(state.mediaFile, props.mediaType, props.mediaId, {
+      onUploadProgress: (progressEvent: AxiosProgressEvent) => {
+        const total = progressEvent.total ?? 0
+        state.uploadProgress = total > 0 ? Math.round((progressEvent.loaded / total) * 100) : 0
 
-          const currentTime = Date.now()
-          const elapsedTime = (currentTime - startTime) / 1000
-          const speed = progressEvent.loaded / elapsedTime
-          const remainingBytes = total - progressEvent.loaded
-          const estimatedTimeLeft = remainingBytes / speed
+        const currentTime = Date.now()
+        const elapsedTime = (currentTime - startTime) / 1000
+        const speed = progressEvent.loaded / elapsedTime
+        const remainingBytes = total - progressEvent.loaded
+        const estimatedTimeLeft = remainingBytes / speed
 
-          state.uploadSpeed = speed
-          state.uploadTimeLeft = Math.round(estimatedTimeLeft)
-        }
-      }
-    )
+        state.uploadSpeed = speed
+        state.uploadTimeLeft = Math.round(estimatedTimeLeft)
+      },
+    })
 
     toast.add({
       severity: 'success',
       summary: 'Die Datei wurde erfolgreich hochgeladen',
-      life: 3000
+      life: 3000,
     })
   } catch {
     toast.add({
       severity: 'error',
       summary: 'Die Datei konnte nicht hochgeladen werden',
-      life: 5000
+      life: 5000,
     })
   } finally {
     state.uploading = false
@@ -203,7 +198,7 @@ const handleFileChange = (event: Event) => {
     toast.add({
       severity: 'error',
       summary: 'Die Datei darf nicht grösser als 5GB sein.',
-      life: 5000
+      life: 5000,
     })
     return
   }
@@ -223,37 +218,71 @@ function handleCancelFileUpload() {
 </script>
 
 <template>
-	<div class="col-span-4 mt-5">
+  <div class="col-span-4 mt-5">
     <TreeTable :value="treeConfig" :loading="props.loading">
       <template #header>
         <div class="w-max">
           <div class="file-upload-header flex gap-2">
             <input aria-label="Neu" ref="inputRef" hidden type="file" @change="handleFileChange" />
-            <Button v-if="state.mediaFile === null" class="mb-2" type="button" @click="handleFileSelectClick"><Plus/>Neu</Button>
-            <Button v-if="state.mediaFile !== null" type="button" @click="handleFileUpload" severity="success"><CloudUpload />Hochladen</Button>
-            <Button v-if="state.mediaFile !== null" type="button" @click="handleCancelFileUpload" severity="danger"><Times />Abbrechen</Button>
+            <Button
+              v-if="state.mediaFile === null"
+              class="mb-2"
+              type="button"
+              @click="handleFileSelectClick"
+              ><Plus />Neu</Button
+            >
+            <Button
+              v-if="state.mediaFile !== null"
+              type="button"
+              @click="handleFileUpload"
+              severity="success"
+              ><CloudUpload />Hochladen</Button
+            >
+            <Button
+              v-if="state.mediaFile !== null"
+              type="button"
+              @click="handleCancelFileUpload"
+              severity="danger"
+              ><Times />Abbrechen</Button
+            >
           </div>
-          <div v-if="state.mediaFile !== null" class="file-upload-content mt-2 h-full grid nested-grid">
+          <div
+            v-if="state.mediaFile !== null"
+            class="file-upload-content mt-2 h-full grid nested-grid"
+          >
             <div class="col-8">
               <div class="grid">
                 <div class="col-12 pb-0">
                   <div class="text-left pt-2 pl-2">{{ state.mediaFile.name }}</div>
                 </div>
                 <div class="col-12 pt-0 pb-0">
-                  <div class="text-left text-sm text-300 pb-2 pl-2"><span>Dateigrösse: {{ formatSize(state.mediaFile.size) }}</span></div>
+                  <div class="text-left text-sm text-300 pb-2 pl-2">
+                    <span>Dateigrösse: {{ formatSize(state.mediaFile.size) }}</span>
+                  </div>
                 </div>
                 <div class="col-12 pt-0">
                   <div class="text-left pl-2">
-                    <ProgressBar :value="state.uploadProgress" :showValue="false" :pt="{ root: 'h-1.5! rounded-full!', value: '--p-primary-color! rounded-full!' }"/>
+                    <ProgressBar
+                      :value="state.uploadProgress"
+                      :showValue="false"
+                      :pt="{
+                        root: 'h-1.5! rounded-full!',
+                        value: '--p-primary-color! rounded-full!',
+                      }"
+                    />
                   </div>
                 </div>
                 <div class="col-12">
                   <div class="grid pl-2 pr-2">
                     <div class="col-6">
-                      <div class="text-left text-sm text-300"><span><b>Übrige Zeit: </b>{{ state.uploadTimeLeft }} Sekunden</span></div>
+                      <div class="text-left text-sm text-300">
+                        <span><b>Übrige Zeit: </b>{{ state.uploadTimeLeft }} Sekunden</span>
+                      </div>
                     </div>
                     <div class="col-6">
-                      <div class="text-right text-sm text-300"><span><b>Uploadrate: </b>{{ formatSpeed(state.uploadSpeed) }}</span></div>
+                      <div class="text-right text-sm text-300">
+                        <span><b>Uploadrate: </b>{{ formatSpeed(state.uploadSpeed) }}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -267,7 +296,10 @@ function handleCancelFileUpload() {
       <Column field="size" header="Größe" :showFilterMenu="false" />
       <Column field="fileType" header="Dateityp" :showFilterMenu="false">
         <template #body="{ node }">
-          <Chip :label="fileType.find((f) => f.key === node.data.fileType)?.label" :icon="fileType.find((f) => f.key === node.data.fileType)?.icon" />
+          <Chip
+            :label="fileType.find((f) => f.key === node.data.fileType)?.label"
+            :icon="fileType.find((f) => f.key === node.data.fileType)?.icon"
+          />
         </template>
       </Column>
       <Column class="w-24 text-end!">

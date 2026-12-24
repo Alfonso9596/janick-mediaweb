@@ -52,7 +52,8 @@ onBeforeMount(() => {
   const activeItem = layoutState.activeMenuItem as string | null
 
   isActiveMenu.value =
-    activeItem === itemKey.value || (activeItem ? activeItem.startsWith(itemKey.value + '-') : false)
+    activeItem === itemKey.value ||
+    (activeItem ? activeItem.startsWith(itemKey.value + '-') : false)
 })
 
 watch(
@@ -83,7 +84,7 @@ function itemClick(event: MouseEvent, item: MenuItem) {
   let foundItemKey: string | null = null
 
   if (item.items) {
-    foundItemKey = isActiveMenu.value ? props.parentItemKey ?? null : itemKey.value ?? null
+    foundItemKey = isActiveMenu.value ? (props.parentItemKey ?? null) : (itemKey.value ?? null)
   } else {
     foundItemKey = itemKey.value ?? null
   }

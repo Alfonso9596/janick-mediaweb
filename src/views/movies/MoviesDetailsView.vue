@@ -28,7 +28,7 @@ const state = reactive<{
     length: undefined,
     genres: [],
     ratingAmount: 0,
-    ratingValue: 0
+    ratingValue: 0,
   },
   files: [],
   loading: false,
@@ -83,13 +83,7 @@ onBeforeMount(() => {
   <div class="card">
     <div class="grid grid-cols-4 gap-2" style="display: grid">
       <div class="col-span-4" style="font-size: 1.5rem">
-        <Button
-          @click="router.go(-1)"
-          iconOnly
-          rounded
-          aria-label="Zurück"
-          class="mr-2"
-        >
+        <Button @click="router.go(-1)" iconOnly rounded aria-label="Zurück" class="mr-2">
           <ArrowLeft />
         </Button>
         {{ state.movie.name }} ({{ state.movie.year }})
@@ -123,10 +117,7 @@ onBeforeMount(() => {
         :mediaId="state.movie.id"
         :mediaType="mediaType"
       />
-      <CommentSection
-        :mediaId="state.movie.id"
-        :mediaType="mediaType"
-      />
+      <CommentSection :mediaId="state.movie.id" :mediaType="mediaType" />
     </div>
   </div>
 </template>

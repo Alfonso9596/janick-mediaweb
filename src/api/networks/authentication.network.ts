@@ -1,4 +1,4 @@
-import http from '@/api/http'
+import { http } from '@/api/http'
 
 enum AUTHENTICATION_ENDPOINTS {
   loginRequest = '/auth/login',
@@ -41,7 +41,7 @@ const logoutRequest = async () => {
   }
 }
 
-const registerReqeust = async (username: string, password: string) => {
+const registerRequest = async (username: string, password: string) => {
   try {
     const response = await http.post(AUTHENTICATION_ENDPOINTS.registerRequest, {
       username,
@@ -58,7 +58,7 @@ const changePasswordRequest = async (currentPassword: string, newPassword: strin
   try {
     const response = await http.put(AUTHENTICATION_ENDPOINTS.changePasswordRequest, {
       currentPassword,
-      newPassword
+      newPassword,
     })
     return response
   } catch (e) {
@@ -71,7 +71,7 @@ export {
   loginRequest,
   logoutRequest,
   refreshTokenRequest,
-  registerReqeust,
+  changePasswordRequest,
+  registerRequest,
   AUTHENTICATION_ENDPOINTS,
 }
-export default { loginRequest, logoutRequest, refreshTokenRequest, changePasswordRequest, registerReqeust }

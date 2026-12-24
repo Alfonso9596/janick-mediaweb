@@ -1,4 +1,4 @@
-import http from '@/api/http'
+import { http } from '@/api/http'
 import { getParamsFromPath, getPathWithParams, convertParamsToURL } from '@/helpers/url.helper'
 import type { MealTypeInput } from '@/types/common'
 
@@ -7,7 +7,7 @@ const MEAL_TYPES_ENDPOINTS = {
   allMealTypes: '/mealTypes/list',
   createMealType: '/mealTypes',
   editMealType: '/mealTypes/:id',
-  deleteMealType: '/mealTypes/:id'
+  deleteMealType: '/mealTypes/:id',
 }
 
 const getPageableMealTypes = async (params?: Record<string, string | string[]>) => {
@@ -53,7 +53,7 @@ const editMealType = async (id: number, body: MealTypeInput) => {
     let path = MEAL_TYPES_ENDPOINTS.editMealType
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.put(path, body)
@@ -69,7 +69,7 @@ const deleteMealType = async (id: number) => {
     let path = MEAL_TYPES_ENDPOINTS.deleteMealType
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)

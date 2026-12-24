@@ -61,7 +61,7 @@ const deleteRecipe = async (id: number) => {
     let path = RECIPES_ENDPOINTS.deleteRecipe
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -77,7 +77,7 @@ const editRecipe = async (id: number, body: RecipeInput) => {
     let path = RECIPES_ENDPOINTS.editRecipe
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.put(path, body)
@@ -125,6 +125,5 @@ export {
   editRecipe,
   getRecipeFiles,
   addRating,
-  RECIPES_ENDPOINTS
+  RECIPES_ENDPOINTS,
 }
-export default { getPageableRecipes }

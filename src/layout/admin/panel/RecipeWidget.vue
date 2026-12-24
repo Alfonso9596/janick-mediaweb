@@ -11,7 +11,7 @@ const state = reactive<{
 }>({
   recipeList: [],
   totalRecords: 0,
-  loading: false
+  loading: false,
 })
 
 const recipeAmount = ref(0)
@@ -21,7 +21,7 @@ const fetchRecipes = async () => {
 
   const response = await getAllRecipes()
   state.recipeList = response.content
-  state.totalRecords =response.totalElements
+  state.totalRecords = response.totalElements
 
   state.loading = false
 }
@@ -41,7 +41,7 @@ watch(
   () => state.totalRecords,
   () => {
     updateRecipeCount()
-  }
+  },
 )
 </script>
 

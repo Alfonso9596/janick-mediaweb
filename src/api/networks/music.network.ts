@@ -1,4 +1,4 @@
-import http from '@/api/http'
+import { http } from '@/api/http'
 import { getParamsFromPath, getPathWithParams, convertParamsToURL } from '@/helpers/url.helper'
 import type { MusicInput } from '@/types/common'
 
@@ -127,4 +127,3 @@ export {
   addRating,
   MUSIC_ENDPOINTS,
 }
-export default { getPageableMusic }

@@ -61,7 +61,7 @@ const deleteMovie = async (id: number) => {
     let path = MOVIES_ENDPOINTS.deleteMovie
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -127,4 +127,3 @@ export {
   addRating,
   MOVIES_ENDPOINTS,
 }
-export default { getPageableMovies }

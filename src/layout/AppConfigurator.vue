@@ -428,7 +428,8 @@ const surfaces = ref([
 ])
 
 function getPresetExt() {
-  const color = primaryColors.value.find((c) => c.name === layoutConfig.primary) ?? primaryColors.value[0] ?? { name: 'noir', palette: {} }
+  const color = primaryColors.value.find((c) => c.name === layoutConfig.primary) ??
+    primaryColors.value[0] ?? { name: 'noir', palette: {} }
 
   if (color.name === 'noir') {
     return {
@@ -560,8 +561,11 @@ function setupConfiguratorFromStorage() {
   preset.value = configuratorStore.configuratorPreset
   // Ensure we never pass undefined to updateColors; fall back to first available option
   const primary =
-    primaryColors.value.find((p) => p.name === configuratorStore.configuratorPrimary) || primaryColors.value[0]
-  const surface = surfaces.value.find((s) => s.name === configuratorStore.configuratorSurface) || surfaces.value[0]
+    primaryColors.value.find((p) => p.name === configuratorStore.configuratorPrimary) ||
+    primaryColors.value[0]
+  const surface =
+    surfaces.value.find((s) => s.name === configuratorStore.configuratorSurface) ||
+    surfaces.value[0]
   // cast to any to satisfy ThemeColor palette shape at runtime
   updateColors('primary', primary as ThemeColor)
   updateColors('surface', surface as ThemeColor)

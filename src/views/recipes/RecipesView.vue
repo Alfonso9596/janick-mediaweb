@@ -1,9 +1,22 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { getPageableRecipes, createNewRecipe, editRecipe, deleteRecipe } from '@/api/networks/recipes.network'
+import {
+  getPageableRecipes,
+  createNewRecipe,
+  editRecipe,
+  deleteRecipe,
+} from '@/api/networks/recipes.network'
 import { uploadNewPoster } from '@/api/networks/files.network'
 import { useRecipeStore } from '@/stores/recipes.store'
-import { Column, ContextMenu, DataTable, FileUpload, type DataTableRowClickEvent, type DataTableRowContextMenuEvent, type FileUploadSelectEvent } from 'primevue'
+import {
+  Column,
+  ContextMenu,
+  DataTable,
+  FileUpload,
+  type DataTableRowClickEvent,
+  type DataTableRowContextMenuEvent,
+  type FileUploadSelectEvent,
+} from 'primevue'
 import { useRoute } from 'vue-router'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
 import { z } from 'zod'
@@ -61,7 +74,7 @@ const state = reactive<{
   deleteDialogVisible: false,
   deleteDialogRecipeName: '',
   deleteDialogRecipeId: 0,
-  selectedContextRecipe: null
+  selectedContextRecipe: null,
 })
 
 const defaultFormValues = reactive<{
@@ -79,7 +92,7 @@ const defaultFormValues = reactive<{
   vegetarian: false,
   vegan: false,
   glutenfree: false,
-  lactosefree: false
+  lactosefree: false,
 })
 
 const createFormValues = reactive<{
@@ -99,7 +112,7 @@ const createFormValues = reactive<{
   vegan: false,
   glutenfree: false,
   lactosefree: false,
-  posterFile: null
+  posterFile: null,
 })
 
 const editFormValues = reactive<{
@@ -117,7 +130,7 @@ const editFormValues = reactive<{
   vegetarian: false,
   vegan: false,
   glutenfree: false,
-  lactosefree: false
+  lactosefree: false,
 })
 
 watch(
@@ -125,7 +138,7 @@ watch(
   () => {
     fetchRecipes()
     recipeStore.setRecipesPageSize(state.pageSize)
-  }
+  },
 )
 
 watch(
@@ -133,7 +146,7 @@ watch(
   () => {
     fetchRecipes()
     recipeStore.setRecipesPage(state.page)
-  }
+  },
 )
 
 watch(
@@ -141,7 +154,7 @@ watch(
   () => {
     fetchRecipes()
     recipeStore.setRecipesSortBy(state.sortBy)
-  }
+  },
 )
 
 watch(
@@ -149,28 +162,28 @@ watch(
   () => {
     fetchRecipes()
     recipeStore.setRecipesSortDir(state.sortDir)
-  }
+  },
 )
 
 watch(
   () => currentRoute.query,
   () => {
     fetchRecipes()
-  }
+  },
 )
 
 watch(
   () => state.searchName,
   () => {
     fetchRecipes()
-  }
+  },
 )
 
 watch(
   () => state.searchMealType,
   () => {
     fetchRecipes()
-  }
+  },
 )
 
 const headers = computed(() => [
@@ -182,33 +195,33 @@ const headers = computed(() => [
   {
     key: 'name',
     title: 'Name',
-    sortable: true
+    sortable: true,
   },
   {
     key: 'description',
-    title: 'Beschreibung'
+    title: 'Beschreibung',
   },
   {
-    key:  'vegetarian',
-    title: 'Vegetarisch'
+    key: 'vegetarian',
+    title: 'Vegetarisch',
   },
   {
-    key:  'vegan',
-    title: 'Vegan'
+    key: 'vegan',
+    title: 'Vegan',
   },
   {
-    key:  'glutenfree',
-    title: 'Glutenfrei'
+    key: 'glutenfree',
+    title: 'Glutenfrei',
   },
   {
-    key:  'lactosefree',
-    title: 'Laktosefrei'
+    key: 'lactosefree',
+    title: 'Laktosefrei',
   },
   {
     key: 'ratingValue',
     title: 'Bewertung',
-    rating: true
-  }
+    rating: true,
+  },
 ])
 
 const contextMenuModel = ref([
@@ -216,30 +229,34 @@ const contextMenuModel = ref([
     label: 'Bearbeiten',
     icon: 'pi pi-pencil',
     disabled: () => {
-      return (authStore.decodedToken?.sub !== state.selectedContextRecipe?.user?.username) &&
-        (!authStore.isUserAdmin())
+      return (
+        authStore.decodedToken?.sub !== state.selectedContextRecipe?.user?.username &&
+        !authStore.isUserAdmin()
+      )
     },
     command: () => {
       if (state.selectedContextRecipe == null) return
       showEditDialog(state.selectedContextRecipe)
-    }
+    },
   },
   {
-    separator: true
+    separator: true,
   },
   {
     label: 'Löschen',
     icon: 'pi pi-trash',
     color: '#c73c3c',
     disabled: () => {
-      return (authStore.decodedToken?.sub !== state.selectedContextRecipe?.user?.username) &&
-        (!authStore.isUserAdmin())
+      return (
+        authStore.decodedToken?.sub !== state.selectedContextRecipe?.user?.username &&
+        !authStore.isUserAdmin()
+      )
     },
     command: () => {
       if (state.selectedContextRecipe == null) return
       showDeleteDialog(state.selectedContextRecipe)
-    }
-  }
+    },
+  },
 ])
 
 const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
@@ -261,7 +278,7 @@ const fetchRecipes = async () => {
     sortDir: state.sortDir,
     ...currentRoute.query,
     name: state.searchName ? state.searchName : '',
-    mealType: state.searchMealType ? state.searchMealType : ''
+    mealType: state.searchMealType ? state.searchMealType : '',
   }
 
   const response = await getPageableRecipes(params)
@@ -290,9 +307,9 @@ const goToRecipePage = async (id: number) => {
 const resolver = ref(
   zodResolver(
     z.object({
-      name: z.string().min(1, { message: 'Der Name wird benötigt.' })
-    })
-  )
+      name: z.string().min(1, { message: 'Der Name wird benötigt.' }),
+    }),
+  ),
 )
 
 const onCreateFormSubmit = async (e: { valid: boolean }) => {
@@ -303,14 +320,15 @@ const onCreateFormSubmit = async (e: { valid: boolean }) => {
         'RECIPE',
         createFormValues.name,
         '',
-        ''
+        '',
       )
 
       if (!posterResponse) {
         toast.add({
           severity: 'error',
-          summary: 'Ein Poster für "' + createFormValues.name + '" konnte nicht hochgeladen werden.',
-          life: 5000
+          summary:
+            'Ein Poster für "' + createFormValues.name + '" konnte nicht hochgeladen werden.',
+          life: 5000,
         })
         return
       }
@@ -323,14 +341,14 @@ const onCreateFormSubmit = async (e: { valid: boolean }) => {
         toast.add({
           severity: 'error',
           summary: 'Das Bild wurde hochgeladen, aber das Rezept wurde nicht gespeichert',
-          life: 5000
+          life: 5000,
         })
         return
       } else {
         toast.add({
           severity: 'error',
           summary: 'Das Rezept "' + createFormValues.name + '" existiert bereits',
-          life: 5000
+          life: 5000,
         })
         return
       }
@@ -338,7 +356,7 @@ const onCreateFormSubmit = async (e: { valid: boolean }) => {
     toast.add({
       severity: 'success',
       summary: 'Das Rezept "' + createFormValues.name + '" wurde gespeichert',
-      life: 3000
+      life: 3000,
     })
     state.createDialogVisible = false
     fetchRecipes()
@@ -353,13 +371,13 @@ const onEditFormSubmit = async () => {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Bearbeiten des Rezepts "' + editFormValues.name + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Rezept "' + editFormValues.name + '" erfolgreich bearbeitet',
-      life: 3000
+      life: 3000,
     })
   }
 
@@ -374,13 +392,13 @@ const onDeleteFormSubmit = async () => {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Löschen des Rezepts "' + state.deleteDialogRecipeName + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Rezept "' + state.deleteDialogRecipeName + '" erfolgreich gelöscht',
-      life: 3000
+      life: 3000,
     })
   }
   state.deleteDialogVisible = false
@@ -446,7 +464,11 @@ onMounted(() => {
     <div class="font-semibold text-xl mb-4">Rezepte</div>
     <ContextMenu ref="cm" :model="contextMenuModel" @hide="state.selectedContextRecipe = null">
       <template #item="{ item, props }">
-        <a class="flex items-center" v-bind="props.action" :style="{ 'background-color': item.color, 'border-radius': '2px' }">
+        <a
+          class="flex items-center"
+          v-bind="props.action"
+          :style="{ 'background-color': item.color, 'border-radius': '2px' }"
+        >
           <span :class="item.icon" />
           <span class="ml-2">{{ item.label }}</span>
         </a>
@@ -502,7 +524,11 @@ onMounted(() => {
               <i class="pi pi-search" />
             </InputIcon>
             <InputText v-model="state.searchName" placeholder="Suche..." />
-            <InputIcon v-if="state.searchName" class="cursor-pointer" @click="state.searchName = ''">
+            <InputIcon
+              v-if="state.searchName"
+              class="cursor-pointer"
+              @click="state.searchName = ''"
+            >
               <Times />
             </InputIcon>
           </IconField>
@@ -582,7 +608,7 @@ onMounted(() => {
               optionValue="name"
               name="mealTypes"
               placeholder="Mahlzeitart auswählen"
-              @update:modelValue="(e) => createFormValues.mealTypes = e"
+              @update:modelValue="(e) => (createFormValues.mealTypes = e)"
               :loading="state.mealTypeListLoading"
               :disabled="state.mealTypeListLoading"
             />
@@ -604,31 +630,19 @@ onMounted(() => {
           </IftaLabel>
         </div>
         <div class="flex justify-start gap-2 field col-12 md:col-6">
-          <ToggleSwitch
-            v-model="createFormValues.vegetarian"
-            name="vegetarian"
-          />
+          <ToggleSwitch v-model="createFormValues.vegetarian" name="vegetarian" />
           <label for="vegetarian">Vegetarisch</label>
         </div>
         <div class="flex justify-start gap-2 field col-12 md:col-6">
-          <ToggleSwitch
-            v-model="createFormValues.vegan"
-            name="vegan"
-          />
+          <ToggleSwitch v-model="createFormValues.vegan" name="vegan" />
           <label for="vegan">Vegan</label>
         </div>
         <div class="flex justify-start gap-2 field col-12 md:col-6">
-          <ToggleSwitch
-            v-model="createFormValues.glutenfree"
-            name="glutenfree"
-          />
+          <ToggleSwitch v-model="createFormValues.glutenfree" name="glutenfree" />
           <label for="glutenfree">Glutenfrei</label>
         </div>
         <div class="flex justify-start gap-2 field col-12 md:col-6">
-          <ToggleSwitch
-            v-model="createFormValues.lactosefree"
-            name="lactosefree"
-          />
+          <ToggleSwitch v-model="createFormValues.lactosefree" name="lactosefree" />
           <label for="lactosefree">Laktosefrei</label>
         </div>
         <div class="field col-12">
@@ -700,7 +714,7 @@ onMounted(() => {
     </Dialog>
 
     <!-- EDIT RECIPE FORM DIALOG -->
-     <Dialog
+    <Dialog
       @afterHide="clearEditDialogForm"
       v-model:visible="state.editDialgoVisible"
       modal
@@ -742,7 +756,7 @@ onMounted(() => {
               optionValue="name"
               name="mealTypes"
               placeholder="Mahlzeitart auswählen"
-              @update:modelValue="(e) => editFormValues.mealTypes = e"
+              @update:modelValue="(e) => (editFormValues.mealTypes = e)"
               :loading="state.mealTypeListLoading"
               :disabled="state.mealTypeListLoading"
             />
@@ -764,31 +778,19 @@ onMounted(() => {
           </IftaLabel>
         </div>
         <div class="flex justify-start gap-2 field col-12 md:col-6">
-          <ToggleSwitch
-            v-model="editFormValues.vegetarian"
-            name="vegetarian"
-          />
+          <ToggleSwitch v-model="editFormValues.vegetarian" name="vegetarian" />
           <label for="vegetarian">Vegetarisch</label>
         </div>
         <div class="flex justify-start gap-2 field col-12 md:col-6">
-          <ToggleSwitch
-            v-model="editFormValues.vegan"
-            name="vegan"
-          />
+          <ToggleSwitch v-model="editFormValues.vegan" name="vegan" />
           <label for="vegan">Vegan</label>
         </div>
         <div class="flex justify-start gap-2 field col-12 md:col-6">
-          <ToggleSwitch
-            v-model="editFormValues.glutenfree"
-            name="glutenfree"
-          />
+          <ToggleSwitch v-model="editFormValues.glutenfree" name="glutenfree" />
           <label for="glutenfree">Glutenfrei</label>
         </div>
         <div class="flex justify-start gap-2 field col-12 md:col-6">
-          <ToggleSwitch
-            v-model="editFormValues.lactosefree"
-            name="lactosefree"
-          />
+          <ToggleSwitch v-model="editFormValues.lactosefree" name="lactosefree" />
           <label for="lactosefree">Laktosefrei</label>
         </div>
         <div class="field col-6">
@@ -798,7 +800,7 @@ onMounted(() => {
     </Dialog>
 
     <!-- DELETE RECIPE FORM DIALOG -->
-     <Dialog
+    <Dialog
       v-model:visible="state.deleteDialogVisible"
       modal
       header="Rezept löschen"
@@ -813,11 +815,7 @@ onMounted(() => {
             severity="secondary"
             @click="state.deleteDialogVisible = false"
           />
-          <Button
-            label="Löschen"
-            severity="danger"
-            @click="onDeleteFormSubmit"
-          />
+          <Button label="Löschen" severity="danger" @click="onDeleteFormSubmit" />
         </div>
       </div>
     </Dialog>

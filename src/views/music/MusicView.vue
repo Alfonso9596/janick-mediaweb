@@ -1,9 +1,22 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { getPageableMusic, createNewMusic, editMusic, deleteMusic } from '@/api/networks/music.network'
+import {
+  getPageableMusic,
+  createNewMusic,
+  editMusic,
+  deleteMusic,
+} from '@/api/networks/music.network'
 import { uploadNewPoster } from '@/api/networks/files.network'
 import { useMusicStore } from '@/stores/music.store'
-import { Column, ContextMenu, DataTable, FileUpload, type DataTableRowClickEvent, type DataTableRowContextMenuEvent, type FileUploadSelectEvent } from 'primevue'
+import {
+  Column,
+  ContextMenu,
+  DataTable,
+  FileUpload,
+  type DataTableRowClickEvent,
+  type DataTableRowContextMenuEvent,
+  type FileUploadSelectEvent,
+} from 'primevue'
 import { useRoute } from 'vue-router'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
 import { z } from 'zod'
@@ -61,7 +74,7 @@ const state = reactive<{
   deleteDialogVisible: false,
   deleteDialogMusicName: '',
   deleteDialogMusicId: 0,
-  selectedContextMusic: null
+  selectedContextMusic: null,
 })
 
 const defaultFormValues = reactive<{
@@ -75,7 +88,7 @@ const defaultFormValues = reactive<{
   artist: '',
   description: '',
   year: 2026,
-  genres: []
+  genres: [],
 })
 
 const createFormValues = reactive<{
@@ -91,7 +104,7 @@ const createFormValues = reactive<{
   description: '',
   year: 2026,
   genres: [],
-  posterFile: null
+  posterFile: null,
 })
 
 const editFormValues = reactive<{
@@ -105,7 +118,7 @@ const editFormValues = reactive<{
   artist: '',
   description: '',
   year: 0,
-  genres: []
+  genres: [],
 })
 
 watch(
@@ -175,7 +188,7 @@ const headers = computed(() => [
   {
     key: 'artist',
     title: 'Künstler',
-    sortable: true
+    sortable: true,
   },
   {
     key: 'description',
@@ -189,7 +202,7 @@ const headers = computed(() => [
   {
     key: 'ratingValue',
     title: 'Bewertung',
-    rating: true
+    rating: true,
   },
 ])
 
@@ -198,30 +211,34 @@ const contextMenuModel = ref([
     label: 'Bearbeiten',
     icon: 'pi pi-pencil',
     disabled: () => {
-      return (authStore.decodedToken?.sub !== state.selectedContextMusic?.user?.username) &&
-        (!authStore.isUserAdmin())
+      return (
+        authStore.decodedToken?.sub !== state.selectedContextMusic?.user?.username &&
+        !authStore.isUserAdmin()
+      )
     },
     command: () => {
       if (state.selectedContextMusic == null) return
       showEditDialog(state.selectedContextMusic)
-    }
+    },
   },
   {
-    separator: true
+    separator: true,
   },
   {
     label: 'Löschen',
     icon: 'pi pi-trash',
     color: '#c73c3c',
     disabled: () => {
-      return (authStore.decodedToken?.sub !== state.selectedContextMusic?.user?.username) &&
-        (!authStore.isUserAdmin())
+      return (
+        authStore.decodedToken?.sub !== state.selectedContextMusic?.user?.username &&
+        !authStore.isUserAdmin()
+      )
     },
     command: () => {
       if (state.selectedContextMusic == null) return
       showDeleteDialog(state.selectedContextMusic)
-    }
-  }
+    },
+  },
 ])
 
 const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
@@ -243,7 +260,7 @@ const fetchMusic = async () => {
     sortDir: state.sortDir,
     ...currentRoute.query,
     name: state.searchName ? state.searchName : '',
-    genre: state.searchGenre ? state.searchGenre : ''
+    genre: state.searchGenre ? state.searchGenre : '',
   }
 
   const response = await getPageableMusic(params)
@@ -303,7 +320,8 @@ const onCreateFormSubmit = async (e: { valid: boolean }) => {
       if (!posterResponse) {
         toast.add({
           severity: 'error',
-          summary: 'Ein Poster für "' + createFormValues.name + '" konnte nicht hochgeladen werden.',
+          summary:
+            'Ein Poster für "' + createFormValues.name + '" konnte nicht hochgeladen werden.',
           life: 5000,
         })
         return
@@ -316,7 +334,10 @@ const onCreateFormSubmit = async (e: { valid: boolean }) => {
       if (createFormValues.posterFile) {
         toast.add({
           severity: 'error',
-          summary: 'Das Musikstück "' + createFormValues.name + '" konnte nicht erstellt werden, obwohl das Poster erfolgreich hochgeladen wurde.',
+          summary:
+            'Das Musikstück "' +
+            createFormValues.name +
+            '" konnte nicht erstellt werden, obwohl das Poster erfolgreich hochgeladen wurde.',
           life: 5000,
         })
         return
@@ -427,7 +448,11 @@ onMounted(() => {
     <div class="font-semibold text-xl mb-4">Musik</div>
     <ContextMenu ref="cm" :model="contextMenuModel" @hide="state.selectedContextMusic = null">
       <template #item="{ item, props }">
-        <a class="flex items-center" v-bind="props.action" :style="{ 'background-color': item.color, 'border-radius': '2px' }">
+        <a
+          class="flex items-center"
+          v-bind="props.action"
+          :style="{ 'background-color': item.color, 'border-radius': '2px' }"
+        >
           <span :class="item.icon" />
           <span class="ml-2">{{ item.label }}</span>
         </a>
@@ -459,7 +484,12 @@ onMounted(() => {
     >
       <template #header>
         <div class="flex justify-end">
-          <Button @click="state.createDialogVisible = true" type="button" label="Neu" icon="pi pi-plus" />
+          <Button
+            @click="state.createDialogVisible = true"
+            type="button"
+            label="Neu"
+            icon="pi pi-plus"
+          />
           <Select
             v-model="state.searchGenre"
             :options="state.genreList"
@@ -477,11 +507,12 @@ onMounted(() => {
             <InputIcon>
               <i class="pi pi-search" />
             </InputIcon>
-            <InputText
-              v-model="state.searchName"
-              placeholder="Suche..."
-            />
-            <InputIcon v-if="state.searchName" class="cursor-pointer" @click="state.searchName = ''">
+            <InputText v-model="state.searchName" placeholder="Suche..." />
+            <InputIcon
+              v-if="state.searchName"
+              class="cursor-pointer"
+              @click="state.searchName = ''"
+            >
               <Times />
             </InputIcon>
           </IconField>
@@ -595,7 +626,7 @@ onMounted(() => {
               optionValue="name"
               name="Genres"
               placeholder="Genre auswählen"
-              @update:modelValue="(e) => createFormValues.genres = e"
+              @update:modelValue="(e) => (createFormValues.genres = e)"
               :loading="state.genreListLoading"
               :disabled="state.genreListLoading"
             />
@@ -710,13 +741,9 @@ onMounted(() => {
             />
             <label for="name">Name</label>
           </IftaLabel>
-          <Message
-            v-if="$editForm.name?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-            >{{ $editForm.name.error?.message }}</Message
-          >
+          <Message v-if="$editForm.name?.invalid" severity="error" size="small" variant="simple">{{
+            $editForm.name.error?.message
+          }}</Message>
         </div>
         <div class="field col-12 md:col-6">
           <IftaLabel>
@@ -729,13 +756,9 @@ onMounted(() => {
             />
             <label for="year">Erscheinungsjahr</label>
           </IftaLabel>
-          <Message
-            v-if="$editForm.year?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-            >{{ $editForm.year.error?.message }}</Message
-          >
+          <Message v-if="$editForm.year?.invalid" severity="error" size="small" variant="simple">{{
+            $editForm.year.error?.message
+          }}</Message>
         </div>
         <div class="field col-12 md:col-6">
           <IftaLabel>
@@ -765,7 +788,7 @@ onMounted(() => {
               optionValue="name"
               name="genres"
               placeholder="Genre auswählen"
-              @update:modelValue="(e) => editFormValues.genres = e"
+              @update:modelValue="(e) => (editFormValues.genres = e)"
               :loading="state.genreListLoading"
               :disabled="state.genreListLoading"
             />
@@ -808,11 +831,7 @@ onMounted(() => {
             severity="secondary"
             @click="state.deleteDialogVisible = false"
           />
-          <Button
-            label="Löschen"
-            severity="danger"
-            @click="onDeleteFormSubmit"
-          />
+          <Button label="Löschen" severity="danger" @click="onDeleteFormSubmit" />
         </div>
       </div>
     </Dialog>

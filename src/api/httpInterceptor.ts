@@ -1,4 +1,4 @@
-import http from './http'
+import { http } from './http'
 import { useAuthStore } from '@/stores/auth.store'
 import { AUTHENTICATION_ENDPOINTS } from './networks/authentication.network'
 import router from '@/router'
@@ -42,7 +42,7 @@ function httpInterceptor() {
       } else if (status === 404) {
         await router.push('/notFound')
       }
-      throw error;
+      throw error
     },
   )
 }

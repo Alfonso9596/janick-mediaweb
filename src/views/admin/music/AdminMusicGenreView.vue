@@ -1,6 +1,18 @@
 <script setup lang="ts">
-import { Column, ContextMenu, DataTable, InputText, Message, type DataTableRowContextMenuEvent } from 'primevue'
-import { createMusicGenre, deleteMusicGenre, editMusicGenre, getPageableMusicGenres } from '@/api/networks/genres.network'
+import {
+  Column,
+  ContextMenu,
+  DataTable,
+  InputText,
+  Message,
+  type DataTableRowContextMenuEvent,
+} from 'primevue'
+import {
+  createMusicGenre,
+  deleteMusicGenre,
+  editMusicGenre,
+  getPageableMusicGenres,
+} from '@/api/networks/genres.network'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useToast } from 'primevue/usetoast'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
@@ -43,15 +55,15 @@ const state = reactive<{
   deleteDialogVisible: false,
   deleteDialogGenreName: '',
   deleteDialogGenreId: 0,
-  selectedContextMusicGenre: null
+  selectedContextMusicGenre: null,
 })
 
 const headers = computed(() => [
   {
     key: 'name',
     title: 'Name',
-    sortable: true
-  }
+    sortable: true,
+  },
 ])
 
 const contextMenuModel = ref([
@@ -61,7 +73,7 @@ const contextMenuModel = ref([
     command: () => {
       if (state.selectedContextMusicGenre == null) return
       showEditMusicGenreDialog(state.selectedContextMusicGenre)
-    }
+    },
   },
   {
     label: 'Löschen',
@@ -70,8 +82,8 @@ const contextMenuModel = ref([
     command: () => {
       if (state.selectedContextMusicGenre == null) return
       showDeleteMusicGenreDialog(state.selectedContextMusicGenre)
-    }
-  }
+    },
+  },
 ])
 
 const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
@@ -82,27 +94,27 @@ const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
 const createMusicGenreInitialValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const createMusicGenreFormValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const editMusicGenreFormValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const resolver = ref(
   zodResolver(
     z.object({
-      name: z.string().min(3, 'Das Genre muss mindestends 3 Zeichen lang sein.')
-    })
-  )
+      name: z.string().min(3, 'Das Genre muss mindestends 3 Zeichen lang sein.'),
+    }),
+  ),
 )
 
 const onCreateMusicGenreFormSubmit = async (e: { valid: boolean }) => {
@@ -120,7 +132,7 @@ const onCreateMusicGenreFormSubmit = async (e: { valid: boolean }) => {
     toast.add({
       severity: 'success',
       summary: 'Genre "' + createMusicGenreFormValues.name + '" erfolgreich erstellt',
-      life: 3000
+      life: 3000,
     })
     state.createDialogVisible = false
   }
@@ -128,19 +140,22 @@ const onCreateMusicGenreFormSubmit = async (e: { valid: boolean }) => {
 }
 
 const onEditMusicGenreFormSubmit = async () => {
-  const editMusicGenreResponse = await editMusicGenre(state.editDialogGenreId, editMusicGenreFormValues)
+  const editMusicGenreResponse = await editMusicGenre(
+    state.editDialogGenreId,
+    editMusicGenreFormValues,
+  )
 
   if (editMusicGenreResponse === false) {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Bearbeiten des Genres "' + editMusicGenreFormValues.name + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Genre "' + editMusicGenreFormValues.name + '" erfolgreich bearbeitet',
-      life: 3000
+      life: 3000,
     })
   }
   state.editDialogVisible = false
@@ -154,13 +169,13 @@ const onDeleteMusicGenreFormSubmit = async () => {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Löschen des Genres "' + state.deleteDialogGenreName + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Genre "' + state.deleteDialogGenreName + '" erfolgreich gelöscht',
-      life: 3000
+      life: 3000,
     })
   }
   state.deleteDialogVisible = false
@@ -190,16 +205,10 @@ const showDeleteMusicGenreDialog = async (genre: Genre) => {
 }
 
 watch(
-  () => [
-    state.page,
-    state.pageSize,
-    state.sortBy,
-    state.sortDir,
-    state.searchName
-  ],
+  () => [state.page, state.pageSize, state.sortBy, state.sortDir, state.searchName],
   () => {
     fetchMusicGenres()
-  }
+  },
 )
 
 const fetchMusicGenres = async () => {
@@ -210,7 +219,7 @@ const fetchMusicGenres = async () => {
     page: String(state.page),
     sortBy: state.sortBy,
     sortDir: state.sortDir,
-    name: state.searchName ? state.searchName : ''
+    name: state.searchName ? state.searchName : '',
   }
 
   const response = await getPageableMusicGenres(params)
@@ -231,7 +240,11 @@ onMounted(() => {
     <div class="font-semibold text-xl mb-4">Genreübersicht (Musik)</div>
     <ContextMenu ref="cm" :model="contextMenuModel" @hide="state.selectedContextMusicGenre = null">
       <template #item="{ item, props }">
-        <a class="flex items-center" v-bind="props.action" :style="{ 'background-color': item.color, 'border-radius': '2px' }">
+        <a
+          class="flex items-center"
+          v-bind="props.action"
+          :style="{ 'background-color': item.color, 'border-radius': '2px' }"
+        >
           <span :class="item.icon" />
           <span class="ml-2">{{ item.label }}</span>
         </a>
@@ -357,13 +370,9 @@ onMounted(() => {
             />
             <label for="name">Name</label>
           </IftaLabel>
-          <Message
-            v-if="$editForm.name?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-            >{{ $editForm.name.error?.message }}</Message
-          >
+          <Message v-if="$editForm.name?.invalid" severity="error" size="small" variant="simple">{{
+            $editForm.name.error?.message
+          }}</Message>
         </div>
         <div class="field col-6">
           <Button type="submit" severity="success" label="Bestätigen" />
@@ -387,11 +396,7 @@ onMounted(() => {
             severity="secondary"
             @click="state.deleteDialogVisible = false"
           />
-          <Button
-            label="Löschen"
-            severity="danger"
-            @click="onDeleteMusicGenreFormSubmit"
-          />
+          <Button label="Löschen" severity="danger" @click="onDeleteMusicGenreFormSubmit" />
         </div>
       </div>
     </Dialog>

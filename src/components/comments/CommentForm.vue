@@ -14,18 +14,18 @@ const props = defineProps({
   loading: {
     type: Boolean,
     required: false,
-  }
+  },
 })
 
 const emit = defineEmits<{
-  submit: [content: string];
-  cancel: [];
+  submit: [content: string]
+  cancel: []
 }>()
 
 const state = reactive<{
   content: string
 }>({
-  content: ''
+  content: '',
 })
 
 function submitComment() {
@@ -74,17 +74,3 @@ function cancelComment() {
     </div>
   </div>
 </template>
-
-<style scoped>
-.comment-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.comment-form__actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-}
-</style>

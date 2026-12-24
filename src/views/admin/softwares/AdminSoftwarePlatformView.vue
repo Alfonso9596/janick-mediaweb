@@ -1,6 +1,18 @@
 <script setup lang="ts">
-import { Column, ContextMenu, DataTable, InputText, Message, type DataTableRowContextMenuEvent } from 'primevue'
-import { createSoftwarePlatform, deleteSoftwarePlatform, editSoftwarePlatform, getPageableSoftwarePlatforms } from '@/api/networks/platforms.network'
+import {
+  Column,
+  ContextMenu,
+  DataTable,
+  InputText,
+  Message,
+  type DataTableRowContextMenuEvent,
+} from 'primevue'
+import {
+  createSoftwarePlatform,
+  deleteSoftwarePlatform,
+  editSoftwarePlatform,
+  getPageableSoftwarePlatforms,
+} from '@/api/networks/platforms.network'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useToast } from 'primevue/usetoast'
 import type { Platform } from '@/types/common'
@@ -41,15 +53,15 @@ const state = reactive<{
   deleteDialogVisible: false,
   deleteDialogPlatformName: '',
   deleteDialogPlatformId: 0,
-  selectedContextSoftwarePlatform: null
+  selectedContextSoftwarePlatform: null,
 })
 
 const headers = computed(() => [
   {
     key: 'name',
     title: 'Name',
-    sortable: true
-  }
+    sortable: true,
+  },
 ])
 
 const contextMenuModel = ref([
@@ -59,7 +71,7 @@ const contextMenuModel = ref([
     command: () => {
       if (state.selectedContextSoftwarePlatform == null) return
       showEditSoftwarePlatformDialog(state.selectedContextSoftwarePlatform)
-    }
+    },
   },
   {
     label: 'Löschen',
@@ -68,8 +80,8 @@ const contextMenuModel = ref([
     command: () => {
       if (state.selectedContextSoftwarePlatform == null) return
       showDeleteSoftwarePlatformDialog(state.selectedContextSoftwarePlatform)
-    }
-  }
+    },
+  },
 ])
 
 const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
@@ -80,37 +92,39 @@ const onRowContextMenu = (event: DataTableRowContextMenuEvent) => {
 const createSoftwarePlatformInitialValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const createSoftwarePlatformFormValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const editSoftwarePlatformFormValues = reactive<{
   name: string
 }>({
-  name: ''
+  name: '',
 })
 
 const onCreateSoftwarePlatformFormSubmit = async (e: { valid: boolean }) => {
   if (e.valid) {
-    const createSoftwarePlatformResponse = await createSoftwarePlatform(createSoftwarePlatformFormValues)
+    const createSoftwarePlatformResponse = await createSoftwarePlatform(
+      createSoftwarePlatformFormValues,
+    )
 
     if (!createSoftwarePlatformResponse) {
       toast.add({
         severity: 'error',
         summary: 'Plattform "' + createSoftwarePlatformFormValues.name + '" existiert bereits',
-        life: 5000
+        life: 5000,
       })
       return
     }
     toast.add({
       severity: 'success',
       summary: 'Plattform "' + createSoftwarePlatformFormValues.name + '" erfolgreich erstellt',
-      life: 3000
+      life: 3000,
     })
     state.createDialogVisible = false
   }
@@ -118,19 +132,22 @@ const onCreateSoftwarePlatformFormSubmit = async (e: { valid: boolean }) => {
 }
 
 const onEditSoftwarePlatformFormSubmit = async () => {
-  const editSoftwarePlatformResponse = await editSoftwarePlatform(state.editDialogPlatformId, editSoftwarePlatformFormValues)
+  const editSoftwarePlatformResponse = await editSoftwarePlatform(
+    state.editDialogPlatformId,
+    editSoftwarePlatformFormValues,
+  )
 
   if (editSoftwarePlatformResponse === false) {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Bearbeiten der Plattform "' + editSoftwarePlatformFormValues.name + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Plattform "' + editSoftwarePlatformFormValues.name + '" erfolgreich bearbeitet',
-      life: 3000
+      life: 3000,
     })
   }
   state.editDialogVisible = false
@@ -144,13 +161,13 @@ const onDeleteSoftwarePlatformFormSubmit = async () => {
     toast.add({
       severity: 'error',
       summary: 'Fehler beim Löschen der Plattform "' + state.deleteDialogPlatformName + '"',
-      life: 5000
+      life: 5000,
     })
   } else {
     toast.add({
       severity: 'success',
       summary: 'Plattform "' + state.deleteDialogPlatformName + '" erfolgreich gelöscht',
-      life: 3000
+      life: 3000,
     })
   }
   state.deleteDialogVisible = false
@@ -180,16 +197,10 @@ const showDeleteSoftwarePlatformDialog = (platform: Platform) => {
 }
 
 watch(
-  () => [
-    state.page,
-    state.pageSize,
-    state.sortBy,
-    state.sortDir,
-    state.searchName
-  ],
+  () => [state.page, state.pageSize, state.sortBy, state.sortDir, state.searchName],
   () => {
     fetchSoftwarePlatforms()
-  }
+  },
 )
 
 const fetchSoftwarePlatforms = async () => {
@@ -200,7 +211,7 @@ const fetchSoftwarePlatforms = async () => {
     page: String(state.page),
     sortBy: state.sortBy,
     sortDir: state.sortDir,
-    name: state.searchName ? state.searchName : ''
+    name: state.searchName ? state.searchName : '',
   }
 
   const response = await getPageableSoftwarePlatforms(params)
@@ -218,9 +229,17 @@ onMounted(() => {
 <template>
   <div class="card">
     <div class="font-semibold text-xl mb-4">Plattformübersicht (Software)</div>
-    <ContextMenu ref="cm" :model="contextMenuModel" @hide="state.selectedContextSoftwarePlatform = null">
+    <ContextMenu
+      ref="cm"
+      :model="contextMenuModel"
+      @hide="state.selectedContextSoftwarePlatform = null"
+    >
       <template #item="{ item, props }">
-        <a class="flex items-center" v-bind="props.action" :style="{ 'background-color': item.color, 'border-radius': '2px' }">
+        <a
+          class="flex items-center"
+          v-bind="props.action"
+          :style="{ 'background-color': item.color, 'border-radius': '2px' }"
+        >
           <span :class="item.icon" />
           <span class="ml-2">{{ item.label }}</span>
         </a>
@@ -327,11 +346,7 @@ onMounted(() => {
       header="Plattform bearbeiten"
       :style="{ width: '32rem' }"
     >
-      <Form
-        v-slot="$editForm"
-        @submit="onEditSoftwarePlatformFormSubmit"
-        class="formgrid grid"
-      >
+      <Form v-slot="$editForm" @submit="onEditSoftwarePlatformFormSubmit" class="formgrid grid">
         <div class="field col-12">
           <IftaLabel>
             <InputText
@@ -344,13 +359,9 @@ onMounted(() => {
             />
             <label for="name">Name</label>
           </IftaLabel>
-          <Message
-            v-if="$editForm.name?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-            >{{ $editForm.name.error?.message }}</Message
-          >
+          <Message v-if="$editForm.name?.invalid" severity="error" size="small" variant="simple">{{
+            $editForm.name.error?.message
+          }}</Message>
         </div>
         <div class="field col-6">
           <Button type="submit" severity="success" label="Bestätigen" />
@@ -374,11 +385,7 @@ onMounted(() => {
             severity="secondary"
             @click="state.deleteDialogVisible = false"
           />
-          <Button
-            label="Löschen"
-            severity="danger"
-            @click="onDeleteSoftwarePlatformFormSubmit"
-          />
+          <Button label="Löschen" severity="danger" @click="onDeleteSoftwarePlatformFormSubmit" />
         </div>
       </div>
     </Dialog>

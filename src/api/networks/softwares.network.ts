@@ -9,7 +9,7 @@ const SOFTWARES_ENDPOINTS = {
   deleteSoftware: '/softwares/:id',
   editSoftware: '/softwares/:id',
   softwareFiles: '/softwares/:id/files',
-  addRating: '/softwares/rating'
+  addRating: '/softwares/rating',
 }
 
 const getPageableSoftwares = async (params?: Record<string, string | string[]>) => {
@@ -61,7 +61,7 @@ const deleteSoftware = async (id: number) => {
     let path = SOFTWARES_ENDPOINTS.deleteSoftware
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.delete(path)
@@ -77,7 +77,7 @@ const editSoftware = async (id: number, body: SoftwareInput) => {
     let path = SOFTWARES_ENDPOINTS.editSoftware
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id: String(id)
+        id: String(id),
       })
     }
     const response = await http.put(path, body)
@@ -93,7 +93,7 @@ const getSoftwareFiles = async (id: string) => {
     let path = SOFTWARES_ENDPOINTS.softwareFiles
     if (getParamsFromPath(path)?.length) {
       path = getPathWithParams(path, {
-        id
+        id,
       })
     }
     const response = await http.get(path)
@@ -108,7 +108,7 @@ const addRating = async (id: number, rating: number) => {
   try {
     const response = await http.post(SOFTWARES_ENDPOINTS.addRating, {
       id,
-      rating
+      rating,
     })
     return response
   } catch (e) {
@@ -125,6 +125,5 @@ export {
   editSoftware,
   getSoftwareFiles,
   addRating,
-  SOFTWARES_ENDPOINTS
+  SOFTWARES_ENDPOINTS,
 }
-export default { getPageableSoftwares }
