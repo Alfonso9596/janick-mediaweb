@@ -14,6 +14,12 @@ const routes = [
         name: 'Home',
         component: () => import('@/views/HomeView.vue'),
       },
+      {
+        path: '/profile',
+        name: 'Profil',
+        component: () => import('@/views/profile/ProfileView.vue'),
+        meta: { requiresAuth: true, roles: ['USER', 'ADMIN'] },
+      },
       // Data Management Routes
       {
         path: '/movies',

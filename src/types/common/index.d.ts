@@ -5,6 +5,7 @@ type User = {
   username: string
   roles?: string[]
   enabled: boolean
+  profilePicturePath: string
 }
 
 type UserInput = {

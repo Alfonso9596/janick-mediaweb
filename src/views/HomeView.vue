@@ -113,10 +113,16 @@ const fetchDashboard = async () => {
       color: catalog.color,
     }))
 
-    recentItems.value = responses.flatMap(([, recentResponse], index) =>
-      (recentResponse?.content ?? [])
-        .slice(0, 2)
-        .map((item: { id: number; name: string; posterFilepath?: string; ratingValue?: number, createdAt: string, user: User }) =>
+    recentItems.value = responses
+      .flatMap(([, recentResponse], index) =>
+        (recentResponse?.content ?? []).map((item: {
+          id: number
+          name: string
+          posterFilepath?: string
+          ratingValue?: number
+          createdAt: string
+          user: User
+        }) =>
           toDashboardItem(
             item,
             catalogRequests[index].label,
@@ -124,7 +130,9 @@ const fetchDashboard = async () => {
             catalogRequests[index].icon,
           ),
         ),
-    )
+      )
+      .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+      .slice(0, 8)
 
     topRatedItems.value = responses
       .flatMap(([, , topResponse], index) =>

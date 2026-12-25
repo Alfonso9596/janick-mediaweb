@@ -70,7 +70,7 @@
       font-size: 1.25rem;
     }
 
-    span {
+    > span:not(.p-avatar) {
       font-size: 1rem;
       display: none;
     }

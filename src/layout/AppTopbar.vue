@@ -22,10 +22,7 @@ const userDialog = ref<InstanceType<typeof Popover> | null>(null)
 const searchBar = ref<HTMLElement | null>(null)
 const loginDialog = ref(false)
 const isUserLoggedIn = ref(false)
-const changePasswordDialog = ref(false)
 const loginPasswordMask = ref(true)
-const changeCurrentPasswordMask = ref(true)
-const changeNewPasswordMask = ref(true)
 
 const props = defineProps({
   isAdminPanel: {
@@ -107,14 +104,15 @@ const userMenuItems = ref([
     label: 'Profil',
     items: [
       {
-        label: 'Passwort ändern',
-        icon: 'pi pi-cog',
-        command: () => (changePasswordDialog.value = true),
+        label: 'Profilseite',
+        icon: 'pi pi-user',
+        command: () => router.push('/profile'),
       },
       {
         label: 'Abmelden',
         icon: 'pi pi-sign-out',
         command: () => onLogout(),
+        linkClass: 'text-red-500! dark:text-red-400!'
       },
     ],
   },
@@ -161,14 +159,6 @@ const defaultLoginFormValues = reactive<{
   password: '',
 })
 
-const defaultChangePasswordFormValues = reactive<{
-  currentPassword: string
-  newPassword: string
-}>({
-  currentPassword: '',
-  newPassword: '',
-})
-
 const loginFormValues = reactive<{
   username: string
   password: string
@@ -177,28 +167,11 @@ const loginFormValues = reactive<{
   password: '',
 })
 
-const changePasswordFormValues = reactive<{
-  currentPassword: string
-  newPassword: string
-}>({
-  currentPassword: '',
-  newPassword: '',
-})
-
 const registerResolver = ref(
   zodResolver(
     z.object({
       username: z.string().min(1, { message: 'Der Nutzername wird benötigt' }),
       password: z.string().min(1, { message: 'Das Passwort wird benötigt' }),
-    }),
-  ),
-)
-
-const changePasswordResolver = ref(
-  zodResolver(
-    z.object({
-      currentPassword: z.string().min(1, { message: 'Das alte Passwort wird benötigt' }),
-      newPassword: z.string().min(1, { message: 'Das neue Passwort wird benötigt' }),
     }),
   ),
 )
@@ -225,39 +198,10 @@ const onLoginFormSubmit = async () => {
   }
 }
 
-const onChangePasswordFormSubmit = async () => {
-  const response = await authStore.changePassword(
-    changePasswordFormValues.currentPassword,
-    changePasswordFormValues.newPassword,
-  )
-  if (response === false) {
-    toast.add({
-      severity: 'error',
-      summary: 'Passwortänderung fehlgeschlagen',
-      life: 5000,
-    })
-  } else {
-    changePasswordDialog.value = false
-    clearChangePasswordForm()
-    toast.add({
-      severity: 'success',
-      summary: 'Passwort erfolgreich geändert',
-      life: 3000,
-    })
-  }
-}
-
 const clearLoginForm = () => {
   loginFormValues.username = defaultLoginFormValues.username
   loginFormValues.password = defaultLoginFormValues.password
   loginPasswordMask.value = true
-}
-
-const clearChangePasswordForm = () => {
-  changePasswordFormValues.currentPassword = defaultChangePasswordFormValues.currentPassword
-  changePasswordFormValues.newPassword = defaultChangePasswordFormValues.newPassword
-  changeCurrentPasswordMask.value = true
-  changeNewPasswordMask.value = true
 }
 
 const onLogout = async () => {
@@ -512,7 +456,8 @@ function onDarkThemeChange() {
             <i class="pi pi-sign-in"></i>
           </button>
           <button v-else type="button" class="layout-topbar-action" @click="toggleUserDialog">
-            <i class="pi pi-user"></i>
+            <Avatar v-if="authStore.profilePicturePath" :image="`${apiUrl}/api/file?filename=${encodeURIComponent(authStore.profilePicturePath)}`" shape="circle"/>
+            <Avatar v-else :label="String(authStore.decodedToken?.sub ?? '').charAt(0).toUpperCase() || '?'" shape="circle"/>
           </button>
           <Popover ref="userDialog">
             <div class="flex flex-col gap-0 w-60">
@@ -530,7 +475,7 @@ function onDarkThemeChange() {
                     <span class="text-primary font-bold">{{ item.label }}</span>
                   </template>
                   <template #item="{ item, props }">
-                    <a v-ripple class="flex items-center" v-bind="props.action">
+                    <a v-ripple class="flex items-center" :class="item.linkClass" v-bind="props.action">
                       <v-icon v-if="item.vicon" :name="item.vicon" />
                       <i
                         v-else
@@ -625,80 +570,6 @@ function onDarkThemeChange() {
           </Form>
         </div>
       </template>
-    </Dialog>
-
-    <!-- CHANGE PASSWORD FORM DIALOG -->
-    <Dialog
-      v-model:visible="changePasswordDialog"
-      modal
-      header="Password ändern"
-      @hide="clearChangePasswordForm"
-    >
-      <Form
-        v-slot="$changePasswordForm"
-        class="flex flex-col"
-        :initialValues="defaultChangePasswordFormValues"
-        :resolver="changePasswordResolver"
-        @submit="onChangePasswordFormSubmit"
-      >
-        <div class="flex flex-col gap-4">
-          <div class="flex flex-col gap-1.5">
-            <IconField>
-              <InputPassword
-                v-model="changePasswordFormValues.currentPassword"
-                :mask="changeCurrentPasswordMask"
-                placeholder="Altes Passwort"
-                class="flex-auto"
-                autofocus
-              />
-              <InputIcon
-                class="cursor-pointer"
-                @click="changeCurrentPasswordMask = !changeCurrentPasswordMask"
-              >
-                <Eye v-if="changeCurrentPasswordMask" />
-                <EyeSlash v-else />
-              </InputIcon>
-            </IconField>
-            <Message
-              v-if="$changePasswordForm.currentPassword?.invalid"
-              severity="error"
-              size="small"
-              variant="simple"
-            >
-              {{ $changePasswordForm.currentPassword.error?.message }}
-            </Message>
-          </div>
-          <div class="flex flex-col gap-1.5">
-            <IconField>
-              <InputPassword
-                v-model="changePasswordFormValues.newPassword"
-                :mask="changeNewPasswordMask"
-                placeholder="Neues Passwort"
-                class="flex-auto"
-              />
-              <InputIcon
-                class="cursor-pointer"
-                @click="changeNewPasswordMask = !changeNewPasswordMask"
-              >
-                <Eye v-if="changeNewPasswordMask" />
-                <EyeSlash v-else />
-              </InputIcon>
-            </IconField>
-            <Message
-              v-if="$changePasswordForm.newPassword?.invalid"
-              severity="error"
-              size="small"
-              variant="simple"
-            >
-              {{ $changePasswordForm.newPassword.error?.message }}
-            </Message>
-          </div>
-          <div class="inline-flex flex-row gap-4">
-            <Button severity="secondary" @click="changePasswordDialog = false">Abbrechen</Button>
-            <Button type="submit" severity="success" label="Bestätigen" />
-          </div>
-        </div>
-      </Form>
     </Dialog>
   </div>
 </template>

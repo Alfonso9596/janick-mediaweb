@@ -1,11 +1,12 @@
-import { http } from '@/api/http'
+import { http, httpForm } from '@/api/http'
 
-enum AUTHENTICATION_ENDPOINTS {
-  loginRequest = '/auth/login',
-  logoutRequest = '/auth/logout',
-  registerRequest = '/auth/register',
-  changePasswordRequest = '/auth/changepassword',
-  refreshTokenRequest = '/auth/refreshtoken',
+const AUTHENTICATION_ENDPOINTS = {
+  loginRequest: '/auth/login',
+  logoutRequest: '/auth/logout',
+  registerRequest: '/auth/register',
+  changePasswordRequest: '/auth/changepassword',
+  refreshTokenRequest: '/auth/refreshtoken',
+  changeProfilePicture: '/auth/profile-picture'
 }
 
 const loginRequest = async (username: string, password: string) => {
@@ -67,11 +68,23 @@ const changePasswordRequest = async (currentPassword: string, newPassword: strin
   }
 }
 
+const changeProfilePicture = async (file: File) => {
+  try {
+    const formData = new FormData()
+    formData.append('file', file)
+    return await httpForm.put(AUTHENTICATION_ENDPOINTS.changeProfilePicture, formData)
+  } catch (e) {
+    console.error(e)
+    return false
+  }
+}
+
 export {
   loginRequest,
   logoutRequest,
   refreshTokenRequest,
   changePasswordRequest,
   registerRequest,
+  changeProfilePicture,
   AUTHENTICATION_ENDPOINTS,
 }

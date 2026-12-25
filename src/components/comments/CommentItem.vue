@@ -11,6 +11,7 @@ import { reactive, ref, watch, type PropType } from 'vue'
 import CommentForm from './CommentForm.vue'
 import { formatDate } from '@/helpers/format.helper.ts'
 
+const apiUrl = import.meta.env.VITE_API_URL
 const toast = useToast()
 
 const props = defineProps({
@@ -207,7 +208,8 @@ async function toggleLike() {
 <template>
   <article class="comment-item">
     <div class="comment-item__header">
-      <Avatar :label="props.comment.user.username?.charAt(0).toUpperCase() ?? '?'" shape="circle" />
+      <Avatar v-if="props.comment.user.profilePicturePath" :image="`${apiUrl}/api/file?filename=${encodeURIComponent(props.comment.user.profilePicturePath)}`" shape="circle" />
+      <Avatar v-else :label="props.comment.user.username?.charAt(0).toUpperCase() ?? '?'" shape="circle" />
 
       <div class="comment-item__author">
         <strong>{{ props.comment.user.username }}</strong>

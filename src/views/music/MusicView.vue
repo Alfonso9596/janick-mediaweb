@@ -203,6 +203,7 @@ const headers = computed(() => [
     key: 'ratingValue',
     title: 'Bewertung',
     rating: true,
+    sortable: true,
   },
 ])
 

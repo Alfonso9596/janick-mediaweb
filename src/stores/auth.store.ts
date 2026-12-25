@@ -12,6 +12,7 @@ enum AUTH_KEYS {
   REFRESH_TOKEN = 'REFRESH_TOKEN',
   USER = 'USER',
   ROLES = 'ROLES',
+  PROFILE_PICTURE_PATH = 'PROFILE_PICTURE_PATH',
 }
 
 const parseJwt = (token: string | undefined) => {
@@ -67,6 +68,9 @@ export const useAuthStore = defineStore('auth', () => {
   const user: Ref<string | undefined> = ref(localStorage.getItem(AUTH_KEYS.USER) || undefined)
   const roles: Ref<string[] | undefined> = ref(
     localStorage.getItem(AUTH_KEYS.ROLES)?.split(',') || undefined,
+  )
+  const profilePicturePath: Ref<string | undefined> = ref(
+    localStorage.getItem(AUTH_KEYS.PROFILE_PICTURE_PATH) || undefined,
   )
 
   const decodedToken: Ref<Record<string, unknown> | undefined> = ref(parseJwt(accessToken.value))
@@ -128,29 +132,47 @@ export const useAuthStore = defineStore('auth', () => {
     if (!t || !rt) {
       return
     }
+    const userData = JSON.parse(userValue)
+    const storedProfilePicturePath =
+      userData.profilePicturePath ?? userData.profilePicture ?? userData.picturePath
+
     localStorage.setItem(AUTH_KEYS.ACCESS_TOKEN, t)
     localStorage.setItem(AUTH_KEYS.REFRESH_TOKEN, rt)
     localStorage.setItem(AUTH_KEYS.USER, userValue)
-    localStorage.setItem(AUTH_KEYS.ROLES, JSON.parse(userValue).roles.join(','))
+    localStorage.setItem(AUTH_KEYS.ROLES, userData.roles.join(','))
+    if (typeof storedProfilePicturePath === 'string') {
+      localStorage.setItem(AUTH_KEYS.PROFILE_PICTURE_PATH, storedProfilePicturePath)
+    } else {
+      localStorage.removeItem(AUTH_KEYS.PROFILE_PICTURE_PATH)
+    }
 
     accessToken.value = t
     refreshToken.value = rt
     decodedToken.value = parseJwt(t)
     decodedRefreshToken.value = parseJwt(rt)
     user.value = userValue
-    roles.value = JSON.parse(userValue).roles
+    roles.value = userData.roles
+    profilePicturePath.value =
+      typeof storedProfilePicturePath === 'string' ? storedProfilePicturePath : undefined
+  }
+
+  function setProfilePicturePath(path: string): void {
+    localStorage.setItem(AUTH_KEYS.PROFILE_PICTURE_PATH, path)
+    profilePicturePath.value = path
   }
 
   function removeTokens(): void {
     localStorage.removeItem(AUTH_KEYS.ACCESS_TOKEN)
     localStorage.removeItem(AUTH_KEYS.REFRESH_TOKEN)
     localStorage.removeItem(AUTH_KEYS.USER)
+    localStorage.removeItem(AUTH_KEYS.PROFILE_PICTURE_PATH)
     accessToken.value = undefined
     refreshToken.value = undefined
     decodedToken.value = undefined
     decodedRefreshToken.value = undefined
     user.value = undefined
     roles.value = undefined
+    profilePicturePath.value = undefined
   }
 
   async function login(username: string | undefined, password: string | undefined) {
@@ -192,6 +214,8 @@ export const useAuthStore = defineStore('auth', () => {
     decodedRefreshToken,
     user,
     roles,
+    profilePicturePath,
+    setProfilePicturePath,
     login,
     register,
     changePassword,
