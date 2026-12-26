@@ -22,7 +22,7 @@ watch(
   () => authStore.accessToken,
   () => {
     fetchDashboard()
-  }
+  },
 )
 
 const displayName = computed(() => {
@@ -31,7 +31,14 @@ const displayName = computed(() => {
 })
 
 const toDashboardItem = (
-  item: { id: number; name: string; posterFilepath?: string; ratingValue?: number, createdAt: string, user: User },
+  item: {
+    id: number
+    name: string
+    posterFilepath?: string
+    ratingValue?: number
+    createdAt: string
+    user: User
+  },
   category: string,
   path: string,
   icon: string,
@@ -115,20 +122,21 @@ const fetchDashboard = async () => {
 
     recentItems.value = responses
       .flatMap(([, recentResponse], index) =>
-        (recentResponse?.content ?? []).map((item: {
-          id: number
-          name: string
-          posterFilepath?: string
-          ratingValue?: number
-          createdAt: string
-          user: User
-        }) =>
-          toDashboardItem(
-            item,
-            catalogRequests[index].label,
-            catalogRequests[index].path,
-            catalogRequests[index].icon,
-          ),
+        (recentResponse?.content ?? []).map(
+          (item: {
+            id: number
+            name: string
+            posterFilepath?: string
+            ratingValue?: number
+            createdAt: string
+            user: User
+          }) =>
+            toDashboardItem(
+              item,
+              catalogRequests[index].label,
+              catalogRequests[index].path,
+              catalogRequests[index].icon,
+            ),
         ),
       )
       .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
@@ -136,20 +144,21 @@ const fetchDashboard = async () => {
 
     topRatedItems.value = responses
       .flatMap(([, , topResponse], index) =>
-        (topResponse?.content ?? []).map((item: {
-          id: number
-          name: string
-          posterFilepath?: string
-          ratingValue?: number
-          createdAt: string
-          user: User
-        }) =>
-          toDashboardItem(
-            item,
-            catalogRequests[index].label,
-            catalogRequests[index].path,
-            catalogRequests[index].icon,
-          ),
+        (topResponse?.content ?? []).map(
+          (item: {
+            id: number
+            name: string
+            posterFilepath?: string
+            ratingValue?: number
+            createdAt: string
+            user: User
+          }) =>
+            toDashboardItem(
+              item,
+              catalogRequests[index].label,
+              catalogRequests[index].path,
+              catalogRequests[index].icon,
+            ),
         ),
       )
       .sort((a, b) => (b.ratingValue ?? 0) - (a.ratingValue ?? 0))
@@ -241,14 +250,21 @@ onMounted(fetchDashboard)
           </div>
         </div>
         <div class="item-grid">
-          <RouterLink v-for="item in recentItems" :key="`${item.category}-${item.id}`" :to="item.path" class="item-card">
+          <RouterLink
+            v-for="item in recentItems"
+            :key="`${item.category}-${item.id}`"
+            :to="item.path"
+            class="item-card"
+          >
             <div class="poster">
               <img v-if="posterUrl(item)" :src="posterUrl(item)" :alt="item.name" />
               <v-icon v-else :name="item.icon" aria-hidden="true"></v-icon>
             </div>
             <span class="item-category">{{ item.category }}</span>
             <strong>{{ item.name }}</strong>
-            <span class="creation-date">Hinzugefügt von {{ item.user.username }} am {{ formatDate(item.createdAt) }}</span>
+            <span class="creation-date"
+              >Hinzugefügt von {{ item.user.username }} am {{ formatDate(item.createdAt) }}</span
+            >
           </RouterLink>
         </div>
       </section>
@@ -261,14 +277,22 @@ onMounted(fetchDashboard)
           </div>
         </div>
         <div class="item-grid">
-          <RouterLink v-for="item in topRatedItems" :key="`${item.category}-${item.id}`" :to="item.path" class="item-card">
+          <RouterLink
+            v-for="item in topRatedItems"
+            :key="`${item.category}-${item.id}`"
+            :to="item.path"
+            class="item-card"
+          >
             <div class="poster">
               <img v-if="posterUrl(item)" :src="posterUrl(item)" :alt="item.name" />
               <v-icon v-else :name="item.icon" aria-hidden="true"></v-icon>
             </div>
             <span class="item-category">{{ item.category }}</span>
             <strong>{{ item.name }}</strong>
-            <span class="rating"><i class="pi pi-star-fill" aria-hidden="true" style="color: #dfbf13"></i> {{ item.ratingValue ?? 0 }}</span>
+            <span class="rating"
+              ><i class="pi pi-star-fill" aria-hidden="true" style="color: #dfbf13"></i>
+              {{ item.ratingValue ?? 0 }}</span
+            >
           </RouterLink>
         </div>
       </section>

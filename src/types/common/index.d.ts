@@ -130,6 +130,17 @@ type Comment = {
   user: User
 }
 
+type RecentComment = {
+  id: number
+  mediaType: MediaType
+  mediaId: number
+  mediaName: string
+  content: string
+  username: string
+  profilePicturePath: string
+  createdAt: string
+}
+
 type MovieInput = {
   name: string
   year: number
@@ -326,6 +337,7 @@ export {
   Recipe,
   Software,
   Comment,
+  RecentComment,
   MovieInput,
   SeriesInput,
   GameInput,
@@ -348,5 +360,5 @@ export {
   PlatformInput,
   MealTypeInput,
   DashboardItem,
-  Category
+  Category,
 }

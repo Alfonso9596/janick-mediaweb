@@ -15,6 +15,38 @@ const ADMIN_ENDPOINTS = {
   allMusic: '/admin/music',
   allRecipes: '/admin/recipes',
   allSoftwares: '/admin/softwares',
+  dashboardOverview: '/admin/dashboard/overview',
+  dashboardActivity: '/admin/dashboard/activity',
+}
+
+const getDashboardOverview = async (params?: Record<string, string | number>) => {
+  try {
+    const path = params
+      ? `${ADMIN_ENDPOINTS.dashboardOverview}?${convertParamsToURL(
+          Object.fromEntries(Object.entries(params).map(([key, value]) => [key, String(value)])),
+        )}`
+      : ADMIN_ENDPOINTS.dashboardOverview
+    const response = await http.get(path)
+    return response?.data
+  } catch (e) {
+    console.error(e)
+    return false
+  }
+}
+
+const getDashboardActivity = async (params?: Record<string, string | number>) => {
+  try {
+    const path = params
+      ? `${ADMIN_ENDPOINTS.dashboardActivity}?${convertParamsToURL(
+          Object.fromEntries(Object.entries(params).map(([key, value]) => [key, String(value)])),
+        )}`
+      : ADMIN_ENDPOINTS.dashboardActivity
+    const response = await http.get(path)
+    return response?.data
+  } catch (e) {
+    console.error(e)
+    return false
+  }
 }
 
 const getPageableUsers = async (params?: Record<string, string | string[]>) => {
@@ -159,4 +191,6 @@ export {
   getAllMusic,
   getAllRecipes,
   getAllSoftwares,
+  getDashboardOverview,
+  getDashboardActivity,
 }

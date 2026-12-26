@@ -158,7 +158,11 @@ const changePassword = async () => {
   <main class="profile-page">
     <header class="profile-header">
       <div class="profile-picture">
-        <img v-if="profilePictureUrl" :src="profilePictureUrl" :alt="`Profilbild von ${username}`" />
+        <img
+          v-if="profilePictureUrl"
+          :src="profilePictureUrl"
+          :alt="`Profilbild von ${username}`"
+        />
         <div v-else class="avatar" aria-hidden="true">{{ username.charAt(0).toUpperCase() }}</div>
         <input
           ref="pictureInput"
@@ -193,7 +197,9 @@ const changePassword = async () => {
             <dd>{{ username }}</dd>
           </div>
           <div>
-            <dt>Rollen (können nur von Administratoren in der Benutzerverwaltung geändert werden)</dt>
+            <dt>
+              Rollen (können nur von Administratoren in der Benutzerverwaltung geändert werden)
+            </dt>
             <dd>
               <span v-for="role in roles" :key="role" class="role-chip">{{ role }}</span>
               <span v-if="roles.length === 0" class="muted">Keine Rolle zugewiesen</span>
@@ -215,12 +221,7 @@ const changePassword = async () => {
           />
 
           <label for="new-password">Neues Passwort</label>
-          <InputPassword
-            id="new-password"
-            v-model="passwordForm.newPassword"
-            toggleMask
-            fluid
-          />
+          <InputPassword id="new-password" v-model="passwordForm.newPassword" toggleMask fluid />
 
           <label for="password-confirmation">Neues Passwort bestätigen</label>
           <InputPassword

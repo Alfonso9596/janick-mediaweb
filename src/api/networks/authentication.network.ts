@@ -6,7 +6,7 @@ const AUTHENTICATION_ENDPOINTS = {
   registerRequest: '/auth/register',
   changePasswordRequest: '/auth/changepassword',
   refreshTokenRequest: '/auth/refreshtoken',
-  changeProfilePicture: '/auth/profile-picture'
+  changeProfilePicture: '/auth/profile-picture',
 }
 
 const loginRequest = async (username: string, password: string) => {

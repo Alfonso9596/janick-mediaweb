@@ -28,6 +28,7 @@ import { useToast } from 'primevue/usetoast'
 import type { User, Role } from '@/types/common'
 import { Eye, EyeSlash } from '@primeicons/vue'
 import MultiSelect from '@/components/MultiSelect.vue'
+import { formatDate } from '@/helpers/format.helper'
 
 const toast = useToast()
 const authStore = useAuthStore()
@@ -81,19 +82,35 @@ const headers = computed(() => [
   {
     key: 'username',
     title: 'Benutzername',
-    sortable: false,
+    sortable: true,
   },
   {
     key: 'roles',
     title: 'Rollen',
-    sortable: false,
     type: 'array',
   },
   {
     key: 'enabled',
     title: 'Aktiv',
-    sortable: false,
     type: 'boolean',
+  },
+  {
+    key: 'createdAt',
+    title: 'Erstelldatum',
+    type: 'date',
+    sortable: true,
+  },
+  {
+    key: 'lastUpdated',
+    title: 'Aktualisierungsdatum',
+    type: 'date',
+    sortable: true,
+  },
+  {
+    key: 'lastLogin',
+    title: 'Letzter Login',
+    type: 'date',
+    sortable: true,
   },
 ])
 
@@ -368,7 +385,7 @@ onMounted(() => {
       @rowContextmenu="onRowContextMenu"
       @page="state.page = $event.page"
       @update:rows="state.pageSize = $event"
-      @update:sortFields="state.sortBy = $event"
+      @update:sortField="state.sortBy = $event"
       @update:sortOrder="state.sortDir = ($event ?? 1) > 0 ? 'asc' : 'desc'"
     >
       <template #header>
@@ -418,6 +435,7 @@ onMounted(() => {
               </template>
             </Chip>
           </div>
+          <span v-else-if="header.type === 'date'">{{ formatDate(data[header.key]) }}</span>
           <span v-else>{{ data[header.key] }}</span>
         </template>
       </Column>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeMount, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeMount, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { useConfiguratorStore } from '@/stores/configurator.store'
 import { useAuthStore } from '@/stores/auth.store'
 import { useLayout } from '@/layout/composables/layout'
@@ -21,7 +21,9 @@ const { toggleMenu, executeDarkModeToggle, isDarkTheme, isPageLoading } = useLay
 const userDialog = ref<InstanceType<typeof Popover> | null>(null)
 const searchBar = ref<HTMLElement | null>(null)
 const loginDialog = ref(false)
-const isUserLoggedIn = ref(false)
+const isUserLoggedIn = computed(() =>
+  Boolean(authStore.accessToken && authStore.isTokenValid(authStore.decodedToken)),
+)
 const loginPasswordMask = ref(true)
 
 const props = defineProps({
@@ -112,7 +114,7 @@ const userMenuItems = ref([
         label: 'Abmelden',
         icon: 'pi pi-sign-out',
         command: () => onLogout(),
-        linkClass: 'text-red-500! dark:text-red-400!'
+        linkClass: 'text-red-500! dark:text-red-400!',
       },
     ],
   },
@@ -188,7 +190,6 @@ const onLoginFormSubmit = async () => {
   } else {
     loginDialog.value = false
     clearLoginForm()
-    isUserLoggedIn.value = true
     toast.add({
       severity: 'success',
       summary: `Willkommen zurück ${authStore.decodedToken?.sub}`,
@@ -208,7 +209,6 @@ const onLogout = async () => {
   await router.push('/')
   userDialog.value?.hide()
   await authStore.logout()
-  isUserLoggedIn.value = false
   toast.add({
     severity: 'success',
     summary: 'Erfolgreich ausgeloggt',
@@ -236,7 +236,6 @@ const onRegisterFormSubmit = async () => {
     })
     loginDialog.value = false
     clearLoginForm()
-    isUserLoggedIn.value = true
   }
 }
 
@@ -288,7 +287,7 @@ const filterSearchResults = () => {
 }
 
 onBeforeMount(async () => {
-  isUserLoggedIn.value = await authStore.isAuthenticatedAsync()
+  await authStore.isAuthenticatedAsync()
 })
 
 onMounted(() => window.addEventListener('keydown', focusSearch))
@@ -456,8 +455,20 @@ function onDarkThemeChange() {
             <i class="pi pi-sign-in"></i>
           </button>
           <button v-else type="button" class="layout-topbar-action" @click="toggleUserDialog">
-            <Avatar v-if="authStore.profilePicturePath" :image="`${apiUrl}/api/file?filename=${encodeURIComponent(authStore.profilePicturePath)}`" shape="circle"/>
-            <Avatar v-else :label="String(authStore.decodedToken?.sub ?? '').charAt(0).toUpperCase() || '?'" shape="circle"/>
+            <Avatar
+              v-if="authStore.profilePicturePath"
+              :image="`${apiUrl}/api/file?filename=${encodeURIComponent(authStore.profilePicturePath)}`"
+              shape="circle"
+            />
+            <Avatar
+              v-else
+              :label="
+                String(authStore.decodedToken?.sub ?? '')
+                  .charAt(0)
+                  .toUpperCase() || '?'
+              "
+              shape="circle"
+            />
           </button>
           <Popover ref="userDialog">
             <div class="flex flex-col gap-0 w-60">
@@ -475,7 +486,12 @@ function onDarkThemeChange() {
                     <span class="text-primary font-bold">{{ item.label }}</span>
                   </template>
                   <template #item="{ item, props }">
-                    <a v-ripple class="flex items-center" :class="item.linkClass" v-bind="props.action">
+                    <a
+                      v-ripple
+                      class="flex items-center"
+                      :class="item.linkClass"
+                      v-bind="props.action"
+                    >
                       <v-icon v-if="item.vicon" :name="item.vicon" />
                       <i
                         v-else
